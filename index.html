@@ -172,12 +172,11 @@ h2{font-size:clamp(24px,3.6vw,38px);line-height:1.3}
 .mr .r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.mr .c{text-align:center;white-space:nowrap}
 .mr .C{font-size:1.4em;font-weight:700;text-align:center}.mr .d{border-top:1.5px dashed #8D8D92;margin:5px 0}.mr .t{font-weight:700;font-size:1.2em}
 .mr .f{outline-color:rgba(0,122,255,.8);background:rgba(0,122,255,.08)}
-.tag{display:inline-block;font-size:10px;font-weight:700;line-height:1;color:#fff;background:#007AFF;padding:3px 5px;border-radius:4px;margin-right:5px;vertical-align:2px}
 .fld{width:min(250px,100%);background:var(--win2);border-radius:12px;box-shadow:0 0 0 2px var(--blue),0 8px 18px rgba(0,0,0,.08);padding:8px 12px;display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:14px}
-.fld span:first-child{color:var(--sub);font-weight:400}
+.fld>span:first-child{color:var(--sub);font-weight:400}
 .fld s{color:var(--sub);font-weight:400;margin-right:6px}
 .fld b{color:var(--blue)}
-.dotp{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(0,122,255,.2);border:2px solid #007AFF}
+.dotp{position:absolute;right:6px;top:2px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(0,122,255,.2);border:2px solid #007AFF;pointer-events:none}
 .tx{width:min(260px,100%);background:var(--win2);border-radius:14px;padding:4px 14px;box-shadow:0 8px 18px rgba(0,0,0,.06);font-size:14px}
 .tx div{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tx div:last-child{border:0}
@@ -188,13 +187,21 @@ h2{font-size:clamp(24px,3.6vw,38px);line-height:1.3}
 .chip em{font-style:normal;font-weight:700;color:var(--blue)}
 .dup{display:flex;gap:14px;justify-content:center}
 .dup .mr{width:118px;font-size:10px;padding:10px}
-.dup .mr:first-child{transform:rotate(-4deg)}.dup .mr+.mr{transform:rotate(3deg) translateY(6px)}
+.dup .mr:first-child{transform:translate(0,0) rotate(-4deg)}.dup .mr+.mr{transform:translate(0,6px) rotate(3deg)}
 .warn{display:flex;gap:7px;align-items:flex-start;font-size:13px;font-weight:700;color:var(--warn);background:var(--win2);border-radius:10px;padding:7px 10px;width:min(280px,100%);line-height:1.5;box-shadow:0 6px 14px rgba(0,0,0,.06)}
 .warn svg{width:16px;height:16px;flex:none;margin-top:2px}
 .art.v{gap:10px;align-content:center}
-.stack{position:relative;width:220px;height:110px}
-.stack .mr{position:absolute;inset:0 auto auto 0;width:130px;font-size:9px;padding:10px}
-.stack .mr:nth-child(1){transform:translate(88px,14px) rotate(9deg)}.stack .mr:nth-child(2){transform:translate(44px,6px) rotate(3deg)}.stack .mr:nth-child(3){transform:translate(0,2px) rotate(-4deg)}
+.bat{display:flex;align-items:center;gap:12px}
+.pdf{flex:none;width:58px;height:74px;margin:0 8px 8px 0;border-radius:6px;background:light-dark(#EEEEF2,#34353D);box-shadow:4px 4px 0 -1px light-dark(#DCDCE2,#2A2B31),8px 8px 0 -2px light-dark(#CBCBD3,#222328);display:grid;align-content:center;justify-items:center;gap:5px}
+.pdf i{display:block;width:30px;height:3px;border-radius:2px;background:light-dark(#C3C4CC,#55565F)}.pdf i+i{width:22px}
+.pdf b{font-size:12px;color:#fff;background:#D12B1E;border-radius:4px;padding:1px 6px;line-height:1.4}
+.bat>svg{width:18px;height:18px;flex:none;color:var(--sub)}
+.stack{position:relative;width:126px;height:104px}
+.stack .mr,.fly{position:absolute;left:0;top:0;width:104px;font-size:9px;padding:9px}
+.stack .bars,.fly .bars{height:56px}
+.stack .mr:nth-child(1){transform:translate(14px,10px) rotate(7deg)}.stack .mr:nth-child(2){transform:translate(7px,5px) rotate(2deg)}.stack .mr:nth-child(3){transform:translate(0,2px) rotate(-4deg)}
+.mr.fly{position:absolute;opacity:0;pointer-events:none;z-index:2}
+.ct{counter-reset:n var(--n)}.ct::after{content:counter(n) "枚"}
 .bars{display:block;height:70px;background:repeating-linear-gradient(#D5D5DA 0 5px,transparent 5px 13px)}
 .cnt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:5px 12px;white-space:nowrap}
 
@@ -221,17 +228,19 @@ h2{font-size:clamp(24px,3.6vw,38px);line-height:1.3}
 
 /* 書き出し */
 .kbd{display:flex;align-items:center;gap:8px}
-.kbd .key{box-shadow:0 5px 0 light-dark(#D5D6DC,#0D0E11)}
+.kbd .key{box-shadow:0 var(--kd) 0 light-dark(#D5D6DC,#0D0E11);translate:0 calc(5px - var(--kd))}
 .tbl{width:min(300px,100%);background:var(--win2);border-radius:12px;font-size:12.5px;box-shadow:0 8px 18px rgba(0,0,0,.06);overflow:hidden;font-variant-numeric:tabular-nums}
 .tbl div{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.2em 3.6em;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl div:first-child{background:color-mix(in srgb,var(--ok) 14%,var(--win2));font-weight:700}
 .tbl div:last-child{border:0}
 .tbl span{overflow:hidden;text-overflow:ellipsis}
 .tbl span:last-child{text-align:right}
-.files{width:min(300px,100%);font-size:13px;display:grid;gap:6px}
+@media(max-width:719px){.tbl{font-size:11.5px}.tbl div{grid-template-columns:3.5em minmax(0,1fr) 5em 3.1em;gap:5px;padding:6px 8px}}
+.files{width:min(300px,100%);font-size:12.5px;display:grid;gap:6px}
 .files div{display:flex;align-items:center;gap:8px;background:var(--win2);border-radius:10px;padding:7px 10px;white-space:nowrap;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.05)}
 .files svg{width:18px;height:18px;flex:none;color:var(--accent)}
 .files span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:719px){.files{font-size:11.5px}.files div{padding:7px 8px;gap:6px}}
 
 /* 外に送らない */
 .priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(22px,3vw,34px) 48px;margin-top:clamp(30px,4vw,52px)}
@@ -287,11 +296,50 @@ footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
 .ft h3{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
 .copy{margin-top:26px;font-size:13px}
 
+/* 途中の絵の動き */
+@property --n{syntax:'<integer>';inherits:false;initial-value:12}
+@property --kd{syntax:'<length>';inherits:false;initial-value:5px}
+.mr{position:relative}
+.mr .f .tg{position:absolute;right:calc(100% + 4px);top:50%;translate:0 -50%;transform-origin:100% 50%;font-size:9.5px;font-style:normal;font-weight:700;line-height:1;color:#fff;background:#007AFF;padding:3px 4px;border-radius:4px;white-space:nowrap}
+#a-src .mr{overflow:hidden}
+.sb{position:absolute;left:0;right:0;top:-30px;height:30px;background:linear-gradient(rgba(0,122,255,0),rgba(0,122,255,.18));border-bottom:2px solid rgba(0,122,255,.7);opacity:0;pointer-events:none}
+.sw{display:inline-grid;justify-items:end}
+.sw>span{grid-area:1/1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw svg{width:15px;height:15px;flex:none}
+.sw .v0{color:var(--warn);opacity:0}.sw .v1 svg{color:var(--ok)}
+.pills{position:relative;width:100%;height:30px}
+.pill{position:absolute;left:50%;top:0;translate:-50% 0;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;background:var(--win2);box-shadow:0 6px 14px rgba(0,0,0,.08);font-size:13px;font-weight:700;white-space:nowrap;opacity:0}
+.pill em{font-style:normal;color:var(--accent)}.pill span{color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
+.n{display:inline-grid;justify-items:end;padding:0 4px;border-radius:6px}
+.n i{grid-area:1/1;font-style:normal}.n i:not(:last-child){opacity:0}
+.reel{display:block;height:1.5em;line-height:1.5em;overflow:hidden}
+.reel>span{display:flex;flex-direction:column;align-items:flex-end;transform:translateY(-3em)}
+.reel i{display:block;height:1.5em;font-style:normal}
+.hl{border-radius:3px;padding:0 2px}
+.ico{display:grid;width:20px;height:20px}.ico svg{grid-area:1/1;width:20px;height:20px}.ico .w0{opacity:0}
+.it .why{overflow:hidden}
+.art.kq{gap:22px}
+.q{position:relative;width:min(250px,100%);height:48px}
+.qc{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;background:var(--win2);box-shadow:0 6px 14px rgba(0,0,0,.06);font-size:14px;white-space:nowrap}
+.qc b{flex:1;overflow:hidden;text-overflow:ellipsis}.qc>span:last-child{color:var(--sub);font-variant-numeric:tabular-nums}
+.qc .w0{color:var(--sub)}.qc .w1{color:var(--ok)}
+.qc+.qc{opacity:0}
+.files .nm{display:inline-grid;min-width:0}
+.nm i{grid-area:1/1;font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.nm i:first-child{opacity:0;color:var(--sub)}
+.zip{display:flex;align-items:center;gap:9px;width:min(300px,100%);padding:9px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.zip svg{width:20px;height:20px;flex:none}.zip span{flex:1;min-width:0;display:grid;line-height:1.35}.zip b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.zip small{font-size:11.5px;font-weight:400;opacity:.75}
+.eat .ey{transform-box:fill-box;transform-origin:50% 50%}.eat .mo{transform-box:fill-box;transform-origin:50% 0}
+.last .eye{animation:blink 5.2s infinite}
+@keyframes blink{0%,91%,97%,100%{transform:none}94%{transform:scaleY(.12)}}
+.last .eye::after{animation:look 8s ease-in-out infinite}
+@keyframes look{0%,18%{translate:0 0}28%,46%{translate:40% 25%}56%,74%{translate:-12% 40%}84%,100%{translate:0 0}}
+
 .cnav{display:none;justify-content:flex-end;gap:10px;margin-top:14px}
 .cnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .cnav button:focus-visible,.cards:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:719px){.cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none;gap:12px}.cards::-webkit-scrollbar{display:none}.card{scroll-snap-align:start}.cnav{display:flex}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:719px){.cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:88%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none;gap:12px}.cards::-webkit-scrollbar{display:none}.card{scroll-snap-align:start}.cnav{display:flex}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.pills{display:none}}
 </style>
 </head>
 <body>
@@ -314,6 +362,7 @@ footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
   <symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="wait" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></symbol>
   <symbol id="img" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.2" cy="8" r="1.6" fill="currentColor"/><path d="M3.5 15l4.3-4 3 2.6 2.4-2 3.3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="zip" viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 4.2h1.6M9.2 6.6h1.6M9.2 9h1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="8.5" y="11" width="3" height="3.8" rx=".9" fill="currentColor"/></symbol>
   <symbol id="go" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  </defs>
 </svg>
@@ -375,32 +424,32 @@ footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
    <p class="lede">読み取った値は、どこから拾ったかを画像の上に示します。見比べて、違う所だけ直せば済みます。</p>
    <div class="cards">
     <article class="card">
-     <div class="art"><div class="mr"><div class="C"><span class="f"><span class="tag">店名</span>まるたけ商店</span></div><div class="c">電話 03-0000-0202</div><div class="d"></div><div class="r"><span>小計</span><span>￥657</span></div><div class="r t"><span>合計</span><span class="f"><span class="tag">合計</span>￥657</span></div><div class="r"><span>(8%対象</span><span>￥432)</span></div></div></div>
+     <div class="art" id="a-src"><div class="mr"><div class="C"><span class="f"><i class="tg">店名</i>まるたけ商店</span></div><div class="c"><span class="f"><i class="tg">日付</i>2026年12月7日</span> 18:02</div><div class="d"></div><div class="r"><span>小計</span><span>￥657</span></div><div class="r t"><span>合計</span><span class="f"><i class="tg">合計</i>￥657</span></div><div class="r"><span>(8%対象</span><span class="f"><i class="tg">8%</i>￥432)</span></div><i class="sb"></i></div></div>
      <h3>どこから読んだかを示す</h3>
      <p>店名・日付・合計・登録番号を、画像の上の枠で示します。</p>
     </article>
     <article class="card">
-     <div class="art v"><div class="fld"><span>合計</span><span><s>3,800</s><b>3,300 円</b></span></div><div class="mr" style="position:relative"><div class="r t"><span>合計</span><span class="f">￥3,300</span></div><div class="r"><span>(10%対象</span><span>￥3,300)</span></div><span class="dotp" style="right:6px;top:2px"></span></div></div>
+     <div class="art v" id="a-fix"><div class="fld"><span>合計</span><span class="sw"><span class="v0"><svg><use href="#warn"/></svg>3,800 円</span><span class="v1"><svg><use href="#ok"/></svg><s>3,800</s><b>3,300 円</b></span></span></div><div class="mr"><div class="r t"><span>合計</span><span class="f">￥3,300</span></div><div class="r"><span>(10%対象</span><span>￥3,300)</span></div><span class="dotp"></span></div></div>
      <h3>画像の文字を押すと直る</h3>
      <p>欄を選んでから画像の文字を押すと、その値が入ります。打ち直しは要りません。</p>
     </article>
     <article class="card">
-     <div class="art"><div class="tx"><div><b>10%</b><span>225</span><small>うち税</small><span>20</span></div><div><b>8% 軽減</b><span>432</span><small>うち税</small><span>32</span></div></div></div>
+     <div class="art v" id="a-tax"><div class="pills" aria-hidden="true"><span class="pill" data-row="1">麦茶<em>※</em><span>￥108</span></span><span class="pill" data-row="0">紙コップ<span>￥220</span></span><span class="pill" data-row="1">会議用お菓子<em>※</em><span>￥324</span></span><span class="pill" data-row="0">レジ袋 大<span>￥5</span></span></div><div class="tx"><div><b>10%</b><span class="n"><i>0</i><i>220</i><i>225</i></span><small>うち税</small><span class="n"><i>-</i><i>20</i></span></div><div><b>8% 軽減</b><span class="n"><i>0</i><i>108</i><i>432</i></span><small>うち税</small><span class="n"><i>-</i><i>32</i></span></div></div></div>
      <h3>8% と 10% を分ける</h3>
      <p>軽減税率が混じるレシートは、税率ごとに対象額と税を分けます。</p>
     </article>
     <article class="card">
-     <div class="art"><div class="chips"><div class="chip"><span>こもれび書房</span><em>新聞図書費</em></div><div class="chip"><span>みどり台ハイヤー<small>前に直した科目</small></span><em>旅費交通費</em></div><div class="chip"><span>ことり印刷所<small>前に直した科目</small></span><em>広告宣伝費</em></div></div></div>
+     <div class="art" id="a-cat"><div class="chips"><div class="chip"><span>こもれび書房</span><em class="reel"><span><i>消耗品費</i><i>会議費</i><i>新聞図書費</i></span></em></div><div class="chip"><span>みどり台ハイヤー<small>前に直した科目</small></span><em class="reel"><span><i>通信費</i><i>消耗品費</i><i>旅費交通費</i></span></em></div><div class="chip"><span>ことり印刷所<small>前に直した科目</small></span><em class="reel"><span><i>会議費</i><i>通信費</i><i>広告宣伝費</i></span></em></div></div></div>
      <h3>勘定科目を選んでおく</h3>
      <p>店の名前から勘定科目を選びます。直した内容は、次から同じ店に使います。</p>
     </article>
     <article class="card">
-     <div class="art v"><div class="dup"><div class="mr"><div class="C">喫茶 こかげ</div><div class="c">12月4日 14:30</div><div class="d"></div><div class="r t"><span>合計</span><span>￥1,150</span></div></div><div class="mr"><div class="C">喫茶 こかげ</div><div class="c">12月4日 14:30</div><div class="d"></div><div class="r t"><span>合計</span><span>￥1,150</span></div></div></div><div class="warn"><svg><use href="#warn"/></svg><span>同じ日・同じ金額の「喫茶 こかげ」がもう1枚あります</span></div></div>
+     <div class="art v" id="a-dup"><div class="dup"><div class="mr"><div class="C">喫茶 こかげ</div><div class="c"><span class="hl">12月4日 14:30</span></div><div class="d"></div><div class="r t"><span>合計</span><span class="hl">￥1,150</span></div></div><div class="mr"><div class="C">喫茶 こかげ</div><div class="c"><span class="hl">12月4日 14:30</span></div><div class="d"></div><div class="r t"><span>合計</span><span class="hl">￥1,150</span></div></div></div><div class="warn"><svg><use href="#warn"/></svg><span>同じ日・同じ金額の<span class="nw">「喫茶 こかげ」</span>がもう1枚あります</span></div></div>
      <h3>2回入れたら知らせる</h3>
      <p>同じレシートを2回入れると知らせます。会計ソフトに二重に入るのを防げます。</p>
     </article>
     <article class="card">
-     <div class="art v"><div class="stack"><div class="mr"><i class="bars"></i></div><div class="mr"><i class="bars"></i></div><div class="mr"><div class="C">ことり印刷所</div><div class="d"></div><div class="r t"><span>合計</span><span>￥4,950</span></div></div></div><span class="cnt">PDF 12ページ → 12枚</span></div>
+     <div class="art v" id="a-bat"><div class="bat"><div class="pdf"><b>PDF</b><i></i><i></i></div><svg aria-hidden="true"><use href="#go"/></svg><div class="stack"><div class="mr"><i class="bars"></i></div><div class="mr"><i class="bars"></i></div><div class="mr"><div class="C">ことり印刷所</div><div class="d"></div><div class="r t"><span>合計</span><span>￥4,950</span></div></div></div></div><span class="cnt">PDF 12ページ → <span class="ct"></span></span><div class="mr fly" aria-hidden="true"><i class="bars"></i></div></div>
      <h3>まとめて入れる</h3>
      <p>iPhone は続けて何枚でも撮れます。Mac は写真と PDF をフォルダごと落とせます。</p>
     </article>
@@ -434,17 +483,17 @@ footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
    <p class="lede">読み取った値は、あなたが「確認した」を押すまで下書きのままです。確かめた物だけが、ファイルになります。</p>
    <div class="cards">
     <article class="card">
-     <div class="art"><div class="kbd" aria-hidden="true"><span class="key">command</span><span>+</span><span class="key">return</span></div></div>
+     <div class="art v kq" id="a-key" aria-hidden="true"><div class="q"><div class="qc"><span class="ico"><svg class="w0"><use href="#wait"/></svg><svg class="w1"><use href="#ok"/></svg></span><b>まるたけ商店</b><span>657円</span></div><div class="qc"><span class="ico"><svg class="w0"><use href="#wait"/></svg><svg class="w1"><use href="#ok"/></svg></span><b>こもれび書房</b><span>3,300円</span></div><div class="qc"><span class="ico"><svg class="w0"><use href="#wait"/></svg><svg class="w1"><use href="#ok"/></svg></span><b>みどり台ハイヤー</b><span>2,420円</span></div></div><div class="kbd"><span class="key">command</span><span>+</span><span class="key">return</span></div></div>
      <h3>確かめて、次の1枚へ</h3>
      <p>Mac は command + return、iPhone は「確認した」。押すと、次の未確認の1枚が開きます。</p>
     </article>
     <article class="card">
-     <div class="art"><div class="tbl" aria-hidden="true"><div><span>日付</span><span>店名</span><span>勘定科目</span><span>合計</span></div><div><span>12/07</span><span>まるたけ商店</span><span>消耗品費</span><span>657</span></div><div><span>12/02</span><span>こもれび書房</span><span>新聞図書費</span><span>3,300</span></div><div><span>12/01</span><span>みどり台ハイヤー</span><span>旅費交通費</span><span>2,420</span></div><div><span>11/28</span><span>ことり印刷所</span><span>広告宣伝費</span><span>4,950</span></div></div></div>
+     <div class="art" id="a-csv"><div class="tbl" aria-hidden="true"><div><span>日付</span><span>店名</span><span>勘定科目</span><span>合計</span></div><div><span>12/07</span><span>まるたけ商店</span><span>消耗品費</span><span>657</span></div><div><span>12/02</span><span>こもれび書房</span><span>新聞図書費</span><span>3,300</span></div><div><span>12/01</span><span>みどり台ハイヤー</span><span>旅費交通費</span><span>2,420</span></div><div><span>11/28</span><span>ことり印刷所</span><span>広告宣伝費</span><span>4,950</span></div></div></div>
      <h3>表計算で開ける CSV</h3>
      <p>Excel や Numbers で開けます。会計ソフト向けの形も、書き出しの画面で選べます。</p>
     </article>
     <article class="card">
-     <div class="art"><div class="files" aria-hidden="true"><div><svg><use href="#img"/></svg><span>20261207_まるたけ商店_657.jpg</span></div><div><svg><use href="#img"/></svg><span>20261202_こもれび書房_3300.jpg</span></div><div><svg><use href="#img"/></svg><span>20261201_みどり台ハイヤー_2420.jpg</span></div><div><svg><use href="#img"/></svg><span>20261128_ことり印刷所_4950.jpg</span></div></div></div>
+     <div class="art v" id="a-zip" style="gap:8px" aria-hidden="true"><div class="files"><div><svg><use href="#img"/></svg><span class="nm"><i>IMG_4821.jpg</i><i>20261207_まるたけ商店_657.jpg</i></span></div><div><svg><use href="#img"/></svg><span class="nm"><i>IMG_4796.jpg</i><i>20261202_こもれび書房_3300.jpg</i></span></div><div><svg><use href="#img"/></svg><span class="nm"><i>IMG_4772.jpg</i><i>20261128_ことり印刷所_4950.jpg</i></span></div></div><div class="zip"><svg><use href="#zip"/></svg><span><b>領収書一覧_20261210.zip</b><small>CSV 1つと画像 3枚</small></span></div></div>
      <h3>画像は名前を付けてまとめる</h3>
      <p>「日付_店名_金額」の名前を付け、CSV と一緒に1つの ZIP にします。</p>
     </article>
@@ -497,7 +546,16 @@ footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
     </div>
     <a class="more" href="https://sites.google.com/view/reshizero-noct">ほかの質問とお問い合わせ →</a>
    </div>
-   <svg class="ic big" aria-hidden="true"><use href="#icon" width="100%" height="100%"/></svg>
+   <svg class="ic big eat" viewBox="72 143 880 880" aria-hidden="true">
+    <defs><clipPath id="fq-sq"><rect x="72" y="143" width="880" height="880" rx="200"/></clipPath><clipPath id="fq-lip"><path d="M40 380 L240 366 Q512 436 784 366 L984 380 L984 1080 L40 1080Z"/></clipPath></defs>
+    <g clip-path="url(#fq-sq)">
+     <rect x="72" y="143" width="880" height="880" fill="url(#ig)"/>
+     <path class="mo" style="fill:var(--ie)" d="M240 366 Q512 436 784 366 C822 355 848 388 836 428 C796 560 664 636 512 636 C360 636 228 560 188 428 C176 388 202 355 240 366Z"/>
+     <g class="ey"><circle style="fill:var(--ie)" cx="221.8" cy="295.1" r="48.9"/><circle fill="#fff" cx="204.1" cy="280.6" r="15.6"/></g>
+     <g class="ey"><circle style="fill:var(--ie)" cx="802.2" cy="295.1" r="48.9"/><circle fill="#fff" cx="784.5" cy="280.6" r="15.6"/></g>
+     <g clip-path="url(#fq-lip)"><g class="pp"><path fill="#F6F5F1" d="M292 560 C292 528 318 502 350 502 L674 502 C706 502 732 528 732 560 L732 920 L677 844 L622 920 L567 844 L512 920 L457 844 L402 920 L347 844 L292 920Z"/><rect x="352" y="567" width="148" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="567" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="647" width="196" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="647" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="733" width="320" height="46" rx="23" fill="#23242E"/></g></g>
+    </g>
+   </svg>
   </div>
  </section>
 
@@ -596,7 +654,7 @@ const L=[
  ['ok','こもれび書房','12/2','3,300円'],['ok','みどり台ハイヤー','12/1','2,420円'],['ok','ことり印刷所','11/28','4,950円']
 ];
 const C={ok:'#17884A',warn:'#C4610A'};
-$('list').innerHTML='<h3>確認する(7)</h3>'+L.map(([s,n,d,a,w])=>`<div class="it${s==='warn'?' w':''}"><svg style="color:${C[s]}"><use href="#${s}"/></svg><b>${n}</b><span>${d}　${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('');
+$('list').innerHTML='<h3>確認する(7)</h3>'+L.map(([s,n,d,a,w])=>`<div class="it${s==='warn'?' w':''}"><span class="ico"><svg class="w0" style="color:#9FA0AA"><use href="#wait"/></svg><svg class="w1" style="color:${C[s]}"><use href="#${s}"/></svg></span><b>${n}</b><span>${d}　${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('');
 
 const hdr=$('hdr');
 const io2=new IntersectionObserver(es=>hdr.classList.toggle('hide',es[0].isIntersecting));
@@ -611,6 +669,177 @@ document.querySelectorAll('.cards').forEach(c=>{
  n.children[0].addEventListener('click',()=>go(-1));n.children[1].addEventListener('click',()=>go(1));
  c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 });
+
+/* 途中の絵の動き。画面に入った時だけ動かし、外に出たら止める */
+const RMO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RMO&&'animate' in Element.prototype){
+const EZ='cubic-bezier(.3,.7,.2,1)',SPR='cubic-bezier(.34,1.56,.64,1)';
+const rel=(el,root)=>{const a=el.getBoundingClientRect(),b=root.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2}};
+/* 時刻(秒)と値の組から、繰り返す動きを作る。書かなかった値は前の値のまま */
+const seq=(el,D,fr,it)=>{
+ fr=[...fr].sort((a,b)=>a[0]-b[0]);
+ if(fr[0][0]>0)fr.unshift([0,fr[0][1]]);
+ const kf=[];let cur={};
+ for(const[t,p,e]of fr){cur={...cur,...p};if(kf.length)kf[kf.length-1].easing=e||EZ;kf.push({...cur,offset:Math.min(1,Math.max(0,t/D))})}
+ if(fr[fr.length-1][0]<D)kf.push({...cur,offset:1});
+ return el.animate(kf,{duration:D*1000,iterations:it,fill:'both'});
+};
+const GS=[];
+const grp=(root,build,once)=>{
+ if(!root)return;
+ const g={root,once,anims:[],on:false,done:false};
+ g.make=()=>{
+  g.anims.forEach(a=>a.cancel());g.anims=[];
+  const A=(el,D,fr)=>{if(!el)return;const a=seq(el,D,fr,once?1:Infinity);a.pause();g.anims.push(a)};
+  build(A,root);
+  if(once&&g.done)g.anims.forEach(a=>a.finish());else if(g.on)g.anims.forEach(a=>a.play());
+ };
+ if(once)root.addEventListener('pointerenter',()=>{if(g.done)g.anims.forEach(a=>{a.currentTime=0;a.play()})});
+ GS.push(g);
+};
+const T0='translate(0px,0px)';
+
+/* 1 どこから読んだか: 読む線が下りて、枠と名札が順に付く */
+grp($('a-src'),(A,r)=>{const D=6.6;
+ A(r.querySelector('.sb'),D,[[0,{top:'-30px',opacity:0}],[.3,{top:'-30px',opacity:1}],[1.35,{top:'calc(100% - 30px)',opacity:1},'cubic-bezier(.45,0,.55,1)'],[1.55,{opacity:0}],[D,{top:'-30px',opacity:0}]]);
+ const off={outlineColor:'rgba(0,122,255,0)',backgroundColor:'rgba(0,122,255,0)'},on={outlineColor:'rgba(0,122,255,.85)',backgroundColor:'rgba(0,122,255,.1)'};
+ r.querySelectorAll('.f').forEach((f,i)=>{const t=1.5+i*.45;
+  A(f,D,[[0,off],[t,off],[t+.2,on],[5.7,on],[6.1,off]]);
+  A(f.querySelector('.tg'),D,[[0,{opacity:0,transform:'scale(.4)'}],[t+.05,{opacity:0,transform:'scale(.4)'}],[t+.35,{opacity:1,transform:'scale(1)'},SPR],[5.7,{opacity:1,transform:'scale(1)'}],[6.1,{opacity:0,transform:'scale(.7)'}],[D,{opacity:0,transform:'scale(.4)'}]]);
+ });
+});
+
+/* 2 押すと直る: 欄を選び、画像の 3,300 を押すと値が入れ替わる */
+grp($('a-fix'),(A,r)=>{const D=7,mr=r.querySelector('.mr'),dot=r.querySelector('.dotp'),sw=r.querySelector('.sw'),rf=mr.querySelector('.f'),fld=r.querySelector('.fld');
+ const p=rel(rf,mr),s=rel(sw,mr);dot.style.right='auto';dot.style.left=(p.x-17)+'px';dot.style.top=(p.y-17)+'px';
+ const dx=s.x-p.x,dy=s.y-p.y,at=(x,y,k)=>`translate(${x}px,${y}px) scale(${k})`;
+ A(dot,D,[[0,{opacity:0,transform:at(dx,dy,1.5)}],[.5,{}],[.8,{opacity:1,transform:at(dx,dy,1)}],[.95,{transform:at(dx,dy,.7)}],[1.15,{transform:at(dx,dy,1)},SPR],[1.45,{}],[2.3,{transform:at(0,0,1)}],[2.45,{transform:at(0,0,.7)}],[2.65,{transform:at(0,0,1)},SPR],[3.3,{}],[3.6,{opacity:0,transform:at(0,0,1.3)}],[D,{opacity:0,transform:at(dx,dy,1.5)}]]);
+ const ring=k=>k?'0 0 0 2px rgba(0,122,255,1),0 8px 18px rgba(0,0,0,.08)':'0 0 0 1px rgba(128,128,140,.35),0 8px 18px rgba(0,0,0,.08)';
+ A(fld,D,[[0,{boxShadow:ring(0)}],[.95,{}],[1.05,{boxShadow:ring(1)}],[3.1,{}],[3.5,{boxShadow:ring(0)}]]);
+ A(sw.querySelector('.v0'),D,[[0,{opacity:1,transform:T0}],[2.6,{}],[2.8,{opacity:0,transform:'translate(0px,-8px)'}],[6.45,{opacity:0,transform:'translate(0px,8px)'}],[6.8,{opacity:1,transform:T0}]]);
+ A(sw.querySelector('.v1'),D,[[0,{opacity:0,transform:'translate(0px,8px)'}],[2.65,{}],[2.95,{opacity:1,transform:T0},SPR],[6.3,{}],[6.55,{opacity:0,transform:'translate(0px,-8px)'}],[D,{opacity:0,transform:'translate(0px,8px)'}]]);
+ A(rf,D,[[0,{outlineWidth:'1.5px',backgroundColor:'rgba(0,122,255,.08)'}],[2.45,{}],[2.55,{outlineWidth:'2.5px',backgroundColor:'rgba(0,122,255,.24)'}],[3.4,{}],[3.8,{outlineWidth:'1.5px',backgroundColor:'rgba(0,122,255,.08)'}]]);
+});
+
+/* 3 8% と 10%: 品目が税率の行へ落ち、対象額が増え、最後に税が出る */
+grp($('a-tax'),(A,r)=>{const D=8.4,rows=[...r.querySelectorAll('.tx>div')],amt=rows.map(x=>x.querySelectorAll('.n')[0]),tax=rows.map(x=>x.querySelectorAll('.n')[1]),arr=[[],[]];
+ r.querySelectorAll('.pill').forEach((p,i)=>{const k=+p.dataset.row,a=.35+i*1.2,T=a+.95,s=rel(p,r),d=rel(amt[k],r),mv=`translate(${d.x-s.x}px,${d.y-s.y}px)`;arr[k].push(T);
+  const hid={opacity:0,transform:'translate(0px,-12px) scale(.9)'},sh={opacity:1,transform:'translate(0px,0px) scale(1)'};
+  A(p,D,[[0,hid],[a,hid],[a+.3,sh,SPR],[a+.45,sh],[T-.06,{opacity:1,transform:mv+' scale(.5)'},'cubic-bezier(.55,0,.3,1)'],[T,{opacity:0,transform:mv+' scale(.35)'}],[D,hid]]);
+ });
+ const on={opacity:1,transform:T0},up={opacity:0,transform:'translate(0px,-7px)'},dn={opacity:0,transform:'translate(0px,7px)'};
+ const swap=(els,ts)=>els.forEach((e,j)=>{let fr;const n=els.length;
+  if(j===0)fr=[[0,on],[ts[0],on],[ts[0]+.15,up],[D-.45,dn],[D-.2,on]];
+  else{const s=ts[j-1];fr=[[0,dn],[s,dn],[s+.2,on,SPR]];if(j<n-1)fr.push([ts[j],on],[ts[j]+.15,up],[ts[j]+.17,dn]);else fr.push([D-.6,on],[D-.4,up],[D-.38,dn])}
+  A(e,D,fr)});
+ const fl=(T,c)=>[[T-.01,{backgroundColor:c+'0)'}],[T+.08,{backgroundColor:c+'.2)'}],[T+.55,{backgroundColor:c+'0)'}]];
+ [0,1].forEach(k=>{const tt=5.45+k*.15;
+  swap([...amt[k].children],arr[k]);swap([...tax[k].children],[tt]);
+  A(amt[k],D,[[0,{backgroundColor:'rgba(0,122,255,0)'}],...arr[k].flatMap(T=>fl(T,'rgba(0,122,255,'))]);
+  A(tax[k],D,[[0,{backgroundColor:'rgba(23,136,74,0)'}],...fl(tt,'rgba(23,136,74,')]);
+ });
+});
+
+/* 4 勘定科目: 札が入り、科目の欄が回って止まる */
+grp($('a-cat'),(A,r)=>{const D=7.6;
+ r.querySelectorAll('.chip').forEach((c,i)=>{const t=.3+i*1.45,inner=c.querySelector('.reel>span'),sm=c.querySelector('small'),h=-(inner.children.length-1)*1.5;
+  const hid={opacity:0,transform:'translate(28px,0px)'},sh={opacity:1,transform:T0};
+  A(c,D,[[0,hid],[t,hid],[t+.4,sh,SPR],[6.7,sh],[7.05,{opacity:0,transform:'translate(-14px,0px)'}],[D,hid]]);
+  A(inner,D,[[0,{transform:'translateY(1.5em)'}],[t+.3,{}],[t+1.1,{transform:`translateY(${h}em)`},'cubic-bezier(.2,.85,.3,1.15)']]);
+  if(sm)A(sm,D,[[0,{opacity:0}],[t+1.1,{}],[t+1.35,{opacity:1}],[6.7,{}],[7,{opacity:0}]]);
+ });
+});
+
+/* 5 2回入れた: 同じレシートが落ちてきて、日付と金額が光り、知らせが出る */
+grp($('a-dup'),(A,r)=>{const D=6.8,[m1,m2]=r.querySelectorAll('.dup .mr'),w=r.querySelector('.warn');
+ const top='translate(0px,-160px) rotate(14deg)',rest='translate(0px,6px) rotate(3deg)',r1='translate(0px,0px) rotate(-4deg)';
+ A(m2,D,[[0,{opacity:0,transform:top}],[.45,{}],[.5,{opacity:1}],[1.15,{transform:rest},'cubic-bezier(.3,1.35,.55,1)'],[5.9,{}],[6.35,{opacity:0,transform:'translate(0px,-30px) rotate(8deg)'}],[D,{opacity:0,transform:top}]]);
+ A(m1,D,[[0,{transform:r1}],[1.08,{}],[1.18,{transform:'translate(-3px,3px) rotate(-6deg)'}],[1.45,{transform:r1},SPR]]);
+ r.querySelectorAll('.hl').forEach(h=>A(h,D,[[0,{backgroundColor:'rgba(255,159,67,0)'}],[1.55,{}],[1.75,{backgroundColor:'rgba(255,159,67,.45)'}],[5.9,{}],[6.3,{backgroundColor:'rgba(255,159,67,0)'}]]));
+ const wh={opacity:0,transform:'translate(0px,12px) scale(.96)'},ws={opacity:1,transform:'translate(0px,0px) scale(1)'};
+ A(w,D,[[0,wh],[2.15,wh],[2.5,ws,SPR],[5.95,ws],[6.3,{opacity:0,transform:'translate(0px,6px) scale(.98)'}],[D,wh]]);
+});
+
+/* 6 まとめて: PDF から1枚ずつ飛んで重なり、数が 12 まで進む */
+grp($('a-bat'),(A,r)=>{const D=7.2,N=12,t0=.6,P=.34,pdf=r.querySelector('.pdf'),st=[...r.querySelectorAll('.stack .mr')],fly=r.querySelector('.fly'),ct=r.querySelector('.ct');
+ const c1=rel(pdf,r),c2=rel(st[2],r);fly.style.left=(c2.x-fly.offsetWidth/2)+'px';fly.style.top=(c2.y-fly.offsetHeight/2)+'px';
+ const from=`translate(${c1.x-c2.x}px,${c1.y-c2.y}px) rotate(-14deg) scale(.35)`,to='translate(0px,0px) rotate(-4deg) scale(1)',Tk=k=>t0+k*P+.28;
+ const ff=[[0,{opacity:0,transform:from}]],cf=[[0,{'--n':0}]];
+ for(let k=0;k<N;k++){const s=t0+k*P,T=Tk(k);ff.push([s,{opacity:0,transform:from}],[s+.04,{opacity:1}],[T,{transform:to},'cubic-bezier(.3,.6,.3,1)'],[T+.03,{opacity:0}]);cf.push([T-.01,{'--n':k}],[T,{'--n':k+1}])}
+ A(fly,D,ff);
+ cf.push([D-.12,{'--n':N}],[D-.1,{'--n':0}]);A(ct,D,cf);
+ const bs=['translate(14px,10px) rotate(7deg)','translate(7px,5px) rotate(2deg)','translate(0px,2px) rotate(-4deg)'];
+ st.forEach((m,j)=>{const f=[[0,{opacity:0,transform:bs[j]}],[Tk(j)-.01,{}],[Tk(j),{opacity:1}]];
+  if(j===2)for(let k=3;k<N;k++)f.push([Tk(k)-.005,{transform:bs[2]}],[Tk(k)+.06,{transform:'translate(0px,5px) rotate(-4deg)'}],[Tk(k)+.22,{transform:bs[2]}]);
+  f.push([D-.45,{opacity:1}],[D-.1,{opacity:0}]);A(m,D,f)});
+});
+
+/* 検算の一覧: 上から順に印が付き、最後は緑を薄くして橙だけ残す */
+grp($('list'),(A,r)=>{const D=9.6;
+ r.querySelectorAll('.it').forEach((it,i)=>{const t=.7+i*.42,w0=it.querySelector('.w0'),w1=it.querySelector('.w1'),deg=Math.round(t*220);
+  A(w0,D,[[0,{opacity:1,transform:'rotate(0deg)'}],[t,{transform:`rotate(${deg}deg)`},'linear'],[t+.1,{opacity:0,transform:`rotate(${deg+22}deg)`},'linear'],[D-.5,{transform:'rotate(0deg)'}],[D-.25,{opacity:1}]]);
+  A(w1,D,[[0,{opacity:0,transform:'scale(.3)'}],[t,{}],[t+.28,{opacity:1,transform:'scale(1)'},SPR],[D-.5,{}],[D-.3,{opacity:0,transform:'scale(.6)'}]]);
+  if(it.classList.contains('w')){
+   const o={backgroundColor:'rgba(255,241,226,0)',boxShadow:'inset 0 0 0 1.5px rgba(240,164,90,0)',transform:'scale(1)'},s={backgroundColor:'rgba(255,241,226,1)',boxShadow:'inset 0 0 0 1.5px rgba(240,164,90,1)',transform:'scale(1)'};
+   A(it,D,[[0,o],[t,o],[t+.25,s],[5.4,s],[5.65,{transform:'scale(1.03)'},SPR],[5.95,{transform:'scale(1)'}],[D-.55,s],[D-.25,o]]);
+   A(it.querySelector('.why'),D,[[0,{maxHeight:'0px',opacity:0}],[t+.3,{}],[t+.7,{maxHeight:'60px',opacity:1}],[D-.6,{}],[D-.3,{maxHeight:'0px',opacity:0}]]);
+  }else A(it,D,[[0,{backgroundColor:'rgba(0,122,255,0)',opacity:1}],[t,{}],[t+.12,{backgroundColor:'rgba(0,122,255,.12)'}],[t+.55,{backgroundColor:'rgba(0,122,255,0)'}],[5.1,{}],[5.5,{opacity:.35}],[D-.6,{}],[D-.3,{opacity:1}]]);
+ });
+});
+
+/* 書き出し1: command + return を押すたびに、下書きが確認済みになって次へ */
+grp($('a-key'),(A,r)=>{const D=6.3,S=2.1,[k1,k2]=r.querySelectorAll('.key');
+ const hid={opacity:0,transform:'translate(46px,0px)'},sh={opacity:1,transform:T0},gone={opacity:0,transform:'translate(-56px,0px)'};
+ r.querySelectorAll('.qc').forEach((q,j)=>{const s=j*S,p=s+1.2;
+  A(q,D,[[0,hid],[s,hid],[s+.4,sh,SPR],[p+.25,sh],[p+.65,gone,'cubic-bezier(.5,0,.7,.4)'],[D,hid]]);
+  A(q.querySelector('.w0'),D,[[0,{opacity:1}],[p+.02,{}],[p+.1,{opacity:0}]]);
+  A(q.querySelector('.w1'),D,[[0,{opacity:0,transform:'scale(.3)'}],[p+.02,{}],[p+.28,{opacity:1,transform:'scale(1)'},SPR]]);
+ });
+ const kf=d=>{const f=[[0,{'--kd':'5px'}]];for(let j=0;j<3;j++){const p=j*S+1.2;f.push([p+d-.08,{'--kd':'5px'}],[p+d,{'--kd':'1px'}],[p+.22,{}],[p+.3,{'--kd':'5px'}])}return f};
+ A(k1,D,kf(-.12));A(k2,D,kf(0));
+});
+
+/* 書き出し2: CSV の行が1行ずつ書かれる */
+grp($('a-csv'),(A,r)=>{const D=6.4,hide='inset(0px 100% 0px 0px)',show='inset(0px 0% 0px 0px)',g0='rgba(23,136,74,0)';
+ [...r.querySelectorAll('.tbl>div')].slice(1).forEach((row,k)=>{const t=.5+k*.5;
+  A(row,D,[[0,{clipPath:hide,backgroundColor:g0}],[t,{}],[t+.4,{clipPath:show,backgroundColor:'rgba(23,136,74,.16)'},'cubic-bezier(.4,0,.2,1)'],[t+.95,{backgroundColor:g0}],[5.5,{}],[5.9,{clipPath:'inset(0px 0px 0px 100%)'}],[D,{clipPath:hide}]]);
+ });
+});
+
+/* 書き出し3: 写真の名前が「日付_店名_金額」に替わり、ZIP に入る */
+grp($('a-zip'),(A,r)=>{const D=6.6,z=r.querySelector('.zip'),zc=rel(z,r),sh={opacity:1,transform:'translate(0px,0px) scale(1)'};
+ r.querySelectorAll('.files>div').forEach((row,k)=>{const t=.5+k*.45,f=2.95+k*.1,c=rel(row,r),[o,n]=row.querySelectorAll('.nm i');
+  A(row,D,[[0,sh],[f,sh],[f+.45,{opacity:0,transform:`translate(${zc.x-c.x}px,${zc.y-c.y}px) scale(.4)`},'cubic-bezier(.5,0,.4,1)'],[6.05,{transform:'translate(0px,10px) scale(1)'}],[6.45,sh]]);
+  A(o,D,[[0,{opacity:1,transform:T0}],[t,{}],[t+.2,{opacity:0,transform:'translate(0px,-9px)'}],[6,{}],[6.05,{opacity:1,transform:T0}]]);
+  A(n,D,[[0,{opacity:0,transform:'translate(0px,9px)'}],[t+.05,{}],[t+.32,{opacity:1,transform:T0},SPR],[6,{}],[6.05,{opacity:0,transform:'translate(0px,9px)'}]]);
+ });
+ const zh={opacity:0,transform:'translate(0px,10px) scale(.92)'},zs={opacity:1,transform:'translate(0px,0px) scale(1)'};
+ A(z,D,[[0,zh],[2.2,zh],[2.55,zs,SPR],[3.4,zs],[3.55,{transform:'translate(0px,0px) scale(1.07)'}],[3.85,zs,SPR],[5.65,zs],[6,zh]]);
+});
+
+/* 外に送らない: 記号を線で描く。1回だけ。指を乗せるともう一度 */
+document.querySelectorAll('.pv').forEach(pv=>grp(pv,(A,r)=>{const sh=[...r.querySelectorAll('svg *')],D=1.2+sh.length*.14;
+ A(r.querySelector('i'),D,[[0,{transform:'scale(.82)'}],[.4,{transform:'scale(1)'},SPR]]);
+ sh.forEach((s,j)=>{const L=(s.getTotalLength?s.getTotalLength():20)+1,t=.1+j*.14+(j&&j===sh.length-1?.12:0),da=`${L} ${L}`;
+  A(s,D,[[0,{strokeDasharray:da,strokeDashoffset:L}],[t,{}],[t+.5,{strokeDashoffset:0},'cubic-bezier(.4,0,.2,1)'],[t+.51,{strokeDasharray:'none'}]]);
+ });
+},true));
+
+/* よくある質問の顔: レシートが口に入り、食べて、まばたきする */
+grp(document.querySelector('.eat'),(A,r)=>{const D=5.6,e=3.95;
+ A(r.querySelector('.pp'),D,[[0,{transform:'translate(0px,540px)'}],[.1,{}],[.85,{transform:'translate(0px,0px)'},'cubic-bezier(.25,1.25,.5,1)'],[e,{}],[e+.45,{transform:'translate(0px,-580px)'},'cubic-bezier(.6,0,.85,.4)']]);
+ r.querySelectorAll('.ey').forEach(x=>A(x,D,[[0,{transform:'scaleY(1)'}],[e+.4,{}],[e+.5,{transform:'scaleY(.12)'}],[e+.65,{transform:'scaleY(1)'}],[e+.8,{transform:'scaleY(.12)'}],[e+.95,{transform:'scaleY(1)'}]]));
+ A(r.querySelector('.mo'),D,[[0,{transform:'scaleY(1)'}],[e+.4,{}],[e+.52,{transform:'scaleY(.9)'}],[e+.67,{transform:'scaleY(1)'}],[e+.82,{transform:'scaleY(.9)'}],[e+.97,{transform:'scaleY(1)'}]]);
+});
+
+const io3=new IntersectionObserver(es=>es.forEach(e=>{const g=GS.find(x=>x.root===e.target);if(!g)return;g.on=e.isIntersecting;
+ if(g.once){if(g.on&&!g.done){g.done=true;g.anims.forEach(a=>a.play())}return}
+ g.anims.forEach(a=>g.on?a.play():a.pause())}),{threshold:.3});
+GS.forEach(g=>{g.make();io3.observe(g.root)});
+let lw=innerWidth,rz;
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;GS.forEach(g=>g.make())}},250)});
+if(document.fonts)document.fonts.ready.then(()=>GS.forEach(g=>g.make()));
+}
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){still(R[0])}
 else{(async()=>{for(;;){await play(R[0],4);await play(R[1],3)}})()}
