@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レシゼロ: レシート・領収書の読み取りと管理(iPhone・Mac)</title>
+<meta name="claude:search" content="レシートの写真や PDF から日付・合計・店名・税の内訳を読み取り、検算して CSV に書き出す iPhone と Mac のアプリ「レシゼロ」の紹介ページ。朱色の顔の口の中で、見本のレシートを読み取って確認するまでの動きが流れる。機能、検算の印、外に送らない作り、料金、よくある質問を載せた、アプリのランディングページ。">
+<meta name="description" content="レシートを撮るか Mac の窓に落とすと、日付・合計・店名・税の内訳を読み取り、検算して CSV に書き出します。読み取りは iPhone と Mac の中だけ。毎月20枚まで無料、買い切り 2,980円。">
+<meta property="og:title" content="レシゼロ: レシートを入れるだけ、確定申告の経費が片づく">
+<meta property="og:description" content="iPhone と Mac のレシート読み取りアプリ。読み取りは端末の中だけ。毎月20枚まで無料。">
+<meta property="og:image" content="https://kuni29.github.io/reshizero/img/og.jpg">
+<meta property="og:url" content="https://kuni29.github.io/reshizero/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kuni29.github.io/reshizero/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--shu:#FF4B2B;
+--bg:light-dark(#FFFFFF,#121317);
+--ink:light-dark(#23242E,#F2F0EC);
+--sub:light-dark(#5E606B,#A9AAB4);
+--line:light-dark(#ECE9E4,#2C2D35);
+--card:light-dark(#FFF3EF,#1C1D23);
+--accent:light-dark(#D1361A,#FF7357);
+--face:#FF4B2B;
+--face-ink:#23242E;
+--on-face:#23242E;
+--on-mouth:rgba(255,255,255,.82);
+--ie:light-dark(#23242E,#FF4B2B);
+--win:light-dark(#F3F3F5,#1F2026);
+--win2:light-dark(#FFFFFF,#27282F);
+--imgbg:light-dark(#E4E4E8,#2E2F36);
+--ok:light-dark(#17884A,#3DD07F);
+--warn:light-dark(#B85A07,#FF9F43);
+--bad:light-dark(#D12B1E,#FF6B5E);
+--blue:light-dark(#007AFF,#0A84FF);
+--ig1:light-dark(#FF5A3B,#2C2D33);--ig2:light-dark(#FF3C1A,#141519);
+--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--font);overflow-x:clip;word-break:auto-phrase;text-wrap:pretty}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:.01em;font-feature-settings:"palt"}
+h1 span,h2 span{display:block;white-space:nowrap}
+p{margin:0}
+.nw{white-space:nowrap}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.ic{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ボタン */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.cta svg{width:20px;height:20px}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible,.small:focus-visible,summary:focus-visible,footer a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.req{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* 上の帯 */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand .ic{width:34px;height:34px}
+header.hide .small{visibility:hidden;opacity:0}
+.small{transition:opacity .2s,visibility .2s;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* 最初の画面 */
+.hero{text-align:center;padding-top:clamp(16px,3vw,36px)}
+.hero .ic{width:clamp(72px,8vw,88px);height:clamp(72px,8vw,88px);margin:0 auto 14px;filter:drop-shadow(0 12px 20px rgba(255,75,43,.28))}
+.eyebrow{color:var(--sub);font-weight:700;font-size:clamp(14px,1.7vw,17px);margin-bottom:10px}
+h1{font-size:clamp(26px,8vw,56px);line-height:1.2}
+.lead span{display:inline-block}
+.lead{max-width:44em;margin:16px auto 24px;color:var(--sub);font-size:clamp(15px,1.8vw,17px)}
+
+/* 顔の板 */
+.face{position:relative;overflow:hidden;background:var(--face);margin-top:clamp(28px,3.4vw,44px);padding:clamp(92px,10vw,132px) clamp(12px,4vw,56px) 0}
+@media(min-width:720px){.face{margin-inline:20px;border-radius:44px}}
+@media(min-width:1300px){.face{max-width:1260px;margin-inline:auto}}
+.eye{position:absolute;top:clamp(16px,2.2vw,30px);width:clamp(58px,7.6vw,104px);aspect-ratio:1;border-radius:50%;background:var(--face-ink);transition:transform .12s}
+.eye::after{content:"";position:absolute;left:17%;top:19%;width:32%;height:32%;border-radius:50%;background:#fff}
+.eye.l{left:clamp(16px,8vw,120px)}.eye.r{right:clamp(16px,8vw,120px)}
+.face.blink .eye{transform:scaleY(.12)}
+.mouth{position:absolute;left:clamp(4px,3vw,44px);right:clamp(4px,3vw,44px);top:clamp(70px,7.6vw,100px);bottom:0;width:auto;height:auto}
+.mouth path{fill:var(--face-ink)}
+
+/* 見本の窓 */
+.win{position:relative;z-index:1;max-width:1000px;margin:0 auto;background:var(--win);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.tb{display:flex;align-items:center;gap:14px;height:54px;padding:0 16px;background:var(--win2);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.dots i+i{background:#FEBC2E}.dots i+i+i{background:#28C840}
+.tt{line-height:1.3}.tt b{display:block;font-size:14px}.tt small{font-size:12px;color:var(--sub)}
+.round{width:36px;height:36px;border-radius:50%;background:var(--win);display:grid;place-items:center;color:var(--ink)}
+.round svg{width:16px;height:16px}
+.ios{display:none}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.im{position:relative;height:470px;overflow:hidden;background:var(--imgbg)}
+.rcw{position:absolute;left:50%;top:22px;width:min(300px,84%);translate:-50% 0;opacity:0;transform:translateY(60%);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.rcw.in{opacity:1;transform:none}
+.rcw.out{opacity:0;transform:translateX(-120%) rotate(-6deg);transition-duration:.55s}
+.rc{position:relative;background:#F6F5F1;color:#2B2B30;padding:22px 20px 28px;font-size:12.5px;line-height:1.75;box-shadow:0 8px 20px rgba(0,0,0,.14);background-image:linear-gradient(100deg,rgba(0,0,0,.045),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.04));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rc .r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.rc .c{text-align:center;white-space:nowrap}.rc .C{text-align:center;font-size:1.5em;font-weight:700;line-height:1.6}
+.rc .t{font-size:1.32em;font-weight:700}.rc .d{border-top:1.5px dashed #8D8D92;margin:6px 0}.rc .g{height:8px}
+.f{position:relative;border-radius:2px;padding:0 2px;outline:1.5px solid transparent;outline-offset:1px;transition:outline-color .2s,background-color .2s}
+.f.on{outline-color:rgba(0,122,255,.8);background:rgba(0,122,255,.08)}
+.f.sel{outline:2.5px solid #007AFF}
+.f.on::after{content:attr(data-tag);position:absolute;top:50%;right:calc(100% + 5px);translate:0 -50%;font-size:10.5px;font-weight:700;line-height:1;color:#fff;background:#007AFF;padding:3px 5px;border-radius:4px;white-space:nowrap}
+.f.on[data-side=r]::after{right:auto;left:calc(100% + 5px)}
+.scan{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(rgba(0,122,255,0),rgba(0,122,255,.16));border-bottom:2px solid rgba(0,122,255,.7);opacity:0;pointer-events:none}
+.scan.go{animation:scan 1s cubic-bezier(.4,0,.2,1)}
+@keyframes scan{0%{opacity:1;transform:translateY(-70px)}90%{opacity:1}100%{opacity:0;transform:translateY(470px)}}
+.hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;max-width:calc(100% - 24px);background:var(--win2);color:var(--sub);font-size:12px;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint.v{opacity:1}
+.vl{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;background:var(--win2);border-left:1px solid var(--line)}
+.ck{border-radius:12px;background:var(--win);padding:10px 12px;font-size:13px;min-height:84px;line-height:1.6}
+.ck b{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--sub)}
+.ck b svg{width:18px;height:18px;flex:none}
+.ck[data-s=ok] b{color:var(--ok)}.ck[data-s=warn] b{color:var(--warn)}
+.ck p{color:var(--sub);font-variant-numeric:tabular-nums}
+.ck[data-s=warn] p{color:var(--ink)}
+dl{margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:42px;padding:0 6px;border-bottom:1px solid var(--line);font-size:14px;border-radius:8px;transition:box-shadow .2s}
+.row dt{color:var(--sub);white-space:nowrap}
+.row dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 6px;border-radius:6px;transition:background-color .35s,color .35s}
+.row dd:empty{width:72px;height:12px;background:var(--line);padding:0}
+.row dd.fl{background:rgba(0,122,255,.16)}
+.row.sel{box-shadow:inset 0 0 0 2px var(--blue)}
+.row dd s{color:var(--sub);font-weight:400;margin-right:6px}
+.acts{margin-top:auto;display:flex;justify-content:flex-end;gap:10px}
+.later,.okb{display:grid;place-items:center;min-height:40px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .12s,filter .12s}
+.later{display:none;background:var(--win);color:var(--blue)}
+.okb{background:var(--blue);color:#fff}
+.okb.p{transform:scale(.93);filter:brightness(.88)}
+.tap{position:absolute;z-index:3;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(0,122,255,.2);border:2px solid #007AFF;opacity:0;pointer-events:none;transition:left .7s cubic-bezier(.3,.7,.2,1),top .7s cubic-bezier(.3,.7,.2,1),opacity .3s,transform .15s}
+.tap.v{opacity:1}.tap.k{transform:scale(.68)}
+.keys{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:10px;padding:22px 0 6px}
+.key{display:grid;place-items:center;min-width:58px;height:50px;padding:0 16px;border-radius:12px;background:var(--win2);color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 5px 0 light-dark(#C9CAD1,#0D0E11);transition:transform .1s,box-shadow .1s}
+.key.p{transform:translateY(4px);box-shadow:0 1px 0 light-dark(#C9CAD1,#0D0E11)}
+.plus{color:var(--on-mouth);font-weight:700}
+.note{position:relative;z-index:1;text-align:center;color:var(--on-mouth);font-size:13px;padding:6px 0 22px}
+@media(max-width:719px){
+ .mac{display:none}.ios{display:flex}
+ .tb{justify-content:space-between;background:var(--win)}
+ .tb .tt{text-align:center}
+ .bd{grid-template-columns:minmax(0,1fr)}
+ .im{height:270px}
+ .vl{border-left:0}
+ .later{display:grid}
+ .acts{justify-content:stretch}.acts>*{flex:1}.okb{flex:2.2}
+ .keys{display:none}
+ .win{border-radius:28px}
+ .note{padding-top:16px}
+}
+
+/* 節 */
+.sec{padding-block:clamp(64px,9vw,128px)}
+.lab{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:14px;margin-bottom:12px}
+.lab .ic{width:22px;height:22px}
+h2{font-size:clamp(24px,3.6vw,38px);line-height:1.3}
+.sec .lede{margin-top:16px;color:var(--sub);max-width:36em;font-size:clamp(15px,1.7vw,17px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.card{display:flex;flex-direction:column;gap:14px;background:var(--card);border-radius:26px;padding:16px 16px 24px}
+.card h3{font-size:18px;padding-inline:6px}
+.card p{font-size:14.5px;color:var(--sub);padding-inline:6px;line-height:1.7}
+.art{position:relative;height:200px;border-radius:18px;background:var(--bg);overflow:hidden;display:grid;place-items:center;padding:16px}
+.mr{background:#F6F5F1;color:#2B2B30;font-size:12px;line-height:1.7;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.1);width:min(210px,100%)}
+.mr .r{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.mr .c{text-align:center;white-space:nowrap}
+.mr .C{font-size:1.4em;font-weight:700;text-align:center}.mr .d{border-top:1.5px dashed #8D8D92;margin:5px 0}.mr .t{font-weight:700;font-size:1.2em}
+.mr .f{outline-color:rgba(0,122,255,.8);background:rgba(0,122,255,.08)}
+.tag{display:inline-block;font-size:10px;font-weight:700;line-height:1;color:#fff;background:#007AFF;padding:3px 5px;border-radius:4px;margin-right:5px;vertical-align:2px}
+.fld{width:min(250px,100%);background:var(--win2);border-radius:12px;box-shadow:0 0 0 2px var(--blue),0 8px 18px rgba(0,0,0,.08);padding:8px 12px;display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:14px}
+.fld span:first-child{color:var(--sub);font-weight:400}
+.fld s{color:var(--sub);font-weight:400;margin-right:6px}
+.fld b{color:var(--blue)}
+.dotp{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(0,122,255,.2);border:2px solid #007AFF}
+.tx{width:min(260px,100%);background:var(--win2);border-radius:14px;padding:4px 14px;box-shadow:0 8px 18px rgba(0,0,0,.06);font-size:14px}
+.tx div{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tx div:last-child{border:0}
+.tx b{flex:1;white-space:nowrap}.tx small{color:var(--sub);font-size:13px}
+.chips{display:grid;gap:10px;width:min(270px,100%)}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--win2);border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 6px 14px rgba(0,0,0,.05);white-space:nowrap}
+.chip small{display:block;font-size:11px;color:var(--sub);line-height:1.3}
+.chip em{font-style:normal;font-weight:700;color:var(--blue)}
+.dup{display:flex;gap:14px;justify-content:center}
+.dup .mr{width:118px;font-size:10px;padding:10px}
+.dup .mr:first-child{transform:rotate(-4deg)}.dup .mr+.mr{transform:rotate(3deg) translateY(6px)}
+.warn{display:flex;gap:7px;align-items:flex-start;font-size:13px;font-weight:700;color:var(--warn);background:var(--win2);border-radius:10px;padding:7px 10px;width:min(280px,100%);line-height:1.5;box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.warn svg{width:16px;height:16px;flex:none;margin-top:2px}
+.art.v{gap:10px;align-content:center}
+.stack{position:relative;width:220px;height:110px}
+.stack .mr{position:absolute;inset:0 auto auto 0;width:130px;font-size:9px;padding:10px}
+.stack .mr:nth-child(1){transform:translate(88px,14px) rotate(9deg)}.stack .mr:nth-child(2){transform:translate(44px,6px) rotate(3deg)}.stack .mr:nth-child(3){transform:translate(0,2px) rotate(-4deg)}
+.bars{display:block;height:70px;background:repeating-linear-gradient(#D5D5DA 0 5px,transparent 5px 13px)}
+.cnt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:5px 12px;white-space:nowrap}
+
+/* 検算の帯 */
+.dark{background:#23242E;color:#F2F0EC}
+:root[data-theme=dark] .dark{background:#0B0C0F}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dark{background:#0B0C0F}}
+.dark .lab{color:#F2F0EC}
+.dark .lede{color:#B8B9C2}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.legend{display:grid;gap:14px;margin-top:28px}
+.legend div{display:flex;gap:12px;align-items:center;font-size:15px}
+.legend svg{width:22px;height:22px;flex:none}
+.list{background:#F3F3F5;color:#23242E;border-radius:22px;padding:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.list h3{font-size:13px;color:#6B6D78;font-weight:700;padding:8px 12px 4px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px}
+.it svg{width:20px;height:20px}
+.it b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it span{font-size:13px;color:#6B6D78;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it.w{background:#FFF1E2;box-shadow:inset 0 0 0 1.5px #F0A45A}
+.it .why{grid-column:2/4;color:#9A4A06;font-weight:700;white-space:normal}
+.smp{font-size:13px;color:#9FA0AA;margin-top:12px;text-align:right}
+
+/* 書き出し */
+.kbd{display:flex;align-items:center;gap:8px}
+.kbd .key{box-shadow:0 5px 0 light-dark(#D5D6DC,#0D0E11)}
+.tbl{width:min(300px,100%);background:var(--win2);border-radius:12px;font-size:12.5px;box-shadow:0 8px 18px rgba(0,0,0,.06);overflow:hidden;font-variant-numeric:tabular-nums}
+.tbl div{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.2em 3.6em;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl div:first-child{background:color-mix(in srgb,var(--ok) 14%,var(--win2));font-weight:700}
+.tbl div:last-child{border:0}
+.tbl span{overflow:hidden;text-overflow:ellipsis}
+.tbl span:last-child{text-align:right}
+.files{width:min(300px,100%);font-size:13px;display:grid;gap:6px}
+.files div{display:flex;align-items:center;gap:8px;background:var(--win2);border-radius:10px;padding:7px 10px;white-space:nowrap;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.files svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.files span{overflow:hidden;text-overflow:ellipsis}
+
+/* 外に送らない */
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(22px,3vw,34px) 48px;margin-top:clamp(30px,4vw,52px)}
+.pv{display:flex;gap:18px;align-items:flex-start}
+.pv i{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--card);color:var(--accent)}
+.pv i svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv h3{font-size:17px;margin-bottom:4px}
+.pv p{color:var(--sub);font-size:15px}
+
+/* 料金 */
+.price{background:var(--card)}
+.plans{display:grid;gap:16px;margin-top:28px}
+.plan{background:var(--bg);border-radius:22px;padding:20px 22px}
+.plan .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plan .big{font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .big small{font-size:.45em;margin-left:2px}
+.plan .what{font-weight:800;font-size:16px}
+.plan ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.plan li{display:flex;gap:10px;font-size:15px;color:var(--sub);line-height:1.6}
+.plan li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:.65em}
+.plan.buy{box-shadow:inset 0 0 0 2px var(--ink)}
+.pc{margin-top:24px}
+.shots{position:relative;padding-bottom:8%}
+.shots .m{border-radius:14px;box-shadow:0 24px 50px -18px rgba(0,0,0,.35)}
+.shots .p{position:absolute;right:2%;bottom:0;width:29%;border-radius:clamp(14px,2.6vw,30px);border:clamp(3px,.6vw,7px) solid #23242E;box-shadow:0 24px 40px -14px rgba(0,0,0,.45)}
+@media(max-width:719px){.shots{padding:0}.shots .m{display:none}.shots .p{position:static;width:64%;margin:8px auto 0}}
+
+/* よくある質問 */
+.faq{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}.faq .ic{display:none}}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{color:var(--sub);padding:0 0 18px;font-size:15px}
+.more{display:inline-block;margin-top:18px;color:var(--accent);font-weight:800;text-decoration:none}
+.more:hover{text-decoration:underline}
+.faq .ic{width:240px;height:240px;max-width:100%;margin-inline:auto;transform:rotate(-6deg);filter:drop-shadow(0 20px 30px rgba(255,75,43,.25))}
+
+/* 最後 */
+.last{position:relative;overflow:hidden;background:var(--face);color:var(--on-face);text-align:center;padding:clamp(120px,16vw,200px) 20px clamp(64px,9vw,110px)}
+.last .eye{top:clamp(26px,4vw,56px)}
+.last .eye.l{left:max(16px,calc(50% - 300px))}.last .eye.r{right:max(16px,calc(50% - 300px))}
+.last h2{margin-bottom:28px}
+.last .cta{background:#23242E;color:#fff}
+.last .req{color:var(--on-face);opacity:.8}
+footer{padding-block:40px 56px;font-size:14px;color:var(--sub)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.ft nav a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ft nav a:hover{color:var(--ink);text-decoration:underline}
+.ft h3{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.copy{margin-top:26px;font-size:13px}
+
+.cnav{display:none;justify-content:flex-end;gap:10px;margin-top:14px}
+.cnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cnav button:focus-visible,.cards:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:719px){.cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none;gap:12px}.cards::-webkit-scrollbar{display:none}.card{scroll-snap-align:start}.cnav{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ig1)"/><stop offset="1" style="stop-color:var(--ig2)"/></linearGradient>
+  <clipPath id="isq"><rect x="72" y="143" width="880" height="880" rx="200"/></clipPath>
+  <symbol id="icon" viewBox="72 143 880 880">
+   <g clip-path="url(#isq)">
+    <rect x="72" y="143" width="880" height="880" fill="url(#ig)"/>
+    <path style="fill:var(--ie)" d="M240 366 Q512 436 784 366 C822 355 848 388 836 428 C796 560 664 636 512 636 C360 636 228 560 188 428 C176 388 202 355 240 366Z"/>
+    <circle style="fill:var(--ie)" cx="221.8" cy="295.1" r="48.9"/><circle style="fill:var(--ie)" cx="802.2" cy="295.1" r="48.9"/>
+    <circle fill="#fff" cx="204.1" cy="280.6" r="15.6"/><circle fill="#fff" cx="784.5" cy="280.6" r="15.6"/>
+    <path fill="#F6F5F1" d="M292 560 C292 528 318 502 350 502 L674 502 C706 502 732 528 732 560 L732 920 L677 844 L622 920 L567 844 L512 920 L457 844 L402 920 L347 844 L292 920Z"/>
+    <rect x="352" y="567" width="148" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="567" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="647" width="196" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="647" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="733" width="320" height="46" rx="23" fill="#23242E"/>
+   </g>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14.2 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 20 20"><path d="M10 2.4a1.4 1.4 0 0 1 1.2.7l7.4 12.8a1.4 1.4 0 0 1-1.2 2.1H2.6a1.4 1.4 0 0 1-1.2-2.1L8.8 3.1a1.4 1.4 0 0 1 1.2-.7z" fill="currentColor"/><path d="M10 7.6v4.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.2" fill="#fff"/></symbol>
+  <symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="wait" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></symbol>
+  <symbol id="img" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.2" cy="8" r="1.6" fill="currentColor"/><path d="M3.5 15l4.3-4 3 2.6 2.4-2 3.3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="go" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<header id="hdr">
+ <div class="wrap hd">
+  <a class="brand" href="#top" aria-label="レシゼロ"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a>
+  <a class="small" href="https://apps.apple.com/jp/app/id6846058329">App Store で入手</a>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <div class="wrap">
+   <svg class="ic big" role="img" aria-label="レシゼロのアイコン"><use href="#icon" width="100%" height="100%"/></svg>
+   <p class="eyebrow">レシートを箱にためがちな、個人事業主のために</p>
+   <h1><span>レシートを入れるだけ</span><span>確定申告の経費が片づく</span></h1>
+   <p class="lead"><span>iPhone で撮るか、Mac の窓に落とすと、</span><span>日付・合計・店名・税の内訳を読み取ります。</span><span>読み取りは端末の中だけ。</span></p>
+   <a class="cta" id="cta1" href="https://apps.apple.com/jp/app/id6846058329">App Store で無料で入手<svg aria-hidden="true"><use href="#go"/></svg></a>
+   <p class="req">iPhone と Mac に対応、毎月20枚まで無料</p>
+  </div>
+
+  <div class="face" id="face">
+   <span class="eye l" aria-hidden="true"></span><span class="eye r" aria-hidden="true"></span>
+   <svg class="mouth" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M70 44 Q500 132 930 44 C972 34 1000 66 996 116 L992 600 L8 600 L4 116 C0 66 28 34 70 44 Z"/></svg>
+
+   <div class="win" id="win" role="img" aria-label="レシゼロが見本のレシートを読み取り、検算して、確認するまでの動き">
+    <div class="tb mac"><div class="dots"><i></i><i></i><i></i></div><div class="tt"><b>レシゼロ</b><small>確認まであと <span class="left">4</span> 枚</small></div></div>
+    <div class="tb ios"><span class="round"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="tt"><b>確認 あと <span class="left">4</span> 枚</b></div><span class="round"><svg viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/></svg></span></div>
+    <div class="bd">
+     <div class="im" id="im">
+      <div class="rcw" id="rcw"><div class="rc" id="rc"></div></div>
+      <div class="scan" id="scan"></div>
+      <div class="hint" id="hint">右の欄を選んでから画像の文字を押すと、その値が入ります</div>
+     </div>
+     <div class="vl">
+      <div class="ck" id="ck" data-s="read"><b><svg><use href="#wait"/></svg><span>読み取っています</span></b><p></p></div>
+      <dl>
+       <div class="row" id="r-total"><dt>合計</dt><dd></dd></div>
+       <div class="row" id="r-date"><dt>日付</dt><dd></dd></div>
+       <div class="row" id="r-store"><dt>店名</dt><dd></dd></div>
+       <div class="row" id="r-acct"><dt>勘定科目</dt><dd></dd></div>
+       <div class="row" id="r-tax"><dt>税・登録番号</dt><dd></dd></div>
+      </dl>
+      <div class="acts"><span class="later">あとで</span><span class="okb" id="okb">確認した</span></div>
+     </div>
+    </div>
+    <span class="tap" id="tap"></span>
+   </div>
+   <div class="keys" aria-hidden="true"><span class="key" id="k1">command</span><span class="plus">+</span><span class="key" id="k2">return</span></div>
+   <p class="note">見本のレシートで動かしています</p>
+  </div>
+ </section>
+
+ <section class="sec" id="look">
+  <div class="wrap">
+   <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロの決めごと</p>
+   <h2><span>画像と値を</span><span>となりに並べる</span></h2>
+   <p class="lede">読み取った値は、どこから拾ったかを画像の上に示します。見比べて、違う所だけ直せば済みます。</p>
+   <div class="cards">
+    <article class="card">
+     <div class="art"><div class="mr"><div class="C"><span class="f"><span class="tag">店名</span>まるたけ商店</span></div><div class="c">電話 03-0000-0202</div><div class="d"></div><div class="r"><span>小計</span><span>￥657</span></div><div class="r t"><span>合計</span><span class="f"><span class="tag">合計</span>￥657</span></div><div class="r"><span>(8%対象</span><span>￥432)</span></div></div></div>
+     <h3>どこから読んだかを示す</h3>
+     <p>店名・日付・合計・登録番号を、画像の上の枠で示します。</p>
+    </article>
+    <article class="card">
+     <div class="art v"><div class="fld"><span>合計</span><span><s>3,800</s><b>3,300 円</b></span></div><div class="mr" style="position:relative"><div class="r t"><span>合計</span><span class="f">￥3,300</span></div><div class="r"><span>(10%対象</span><span>￥3,300)</span></div><span class="dotp" style="right:6px;top:2px"></span></div></div>
+     <h3>画像の文字を押すと直る</h3>
+     <p>欄を選んでから画像の文字を押すと、その値が入ります。打ち直しは要りません。</p>
+    </article>
+    <article class="card">
+     <div class="art"><div class="tx"><div><b>10%</b><span>225</span><small>うち税</small><span>20</span></div><div><b>8% 軽減</b><span>432</span><small>うち税</small><span>32</span></div></div></div>
+     <h3>8% と 10% を分ける</h3>
+     <p>軽減税率が混じるレシートは、税率ごとに対象額と税を分けます。</p>
+    </article>
+    <article class="card">
+     <div class="art"><div class="chips"><div class="chip"><span>こもれび書房</span><em>新聞図書費</em></div><div class="chip"><span>みどり台ハイヤー<small>前に直した科目</small></span><em>旅費交通費</em></div><div class="chip"><span>ことり印刷所<small>前に直した科目</small></span><em>広告宣伝費</em></div></div></div>
+     <h3>勘定科目を選んでおく</h3>
+     <p>店の名前から勘定科目を選びます。直した内容は、次から同じ店に使います。</p>
+    </article>
+    <article class="card">
+     <div class="art v"><div class="dup"><div class="mr"><div class="C">喫茶 こかげ</div><div class="c">12月4日 14:30</div><div class="d"></div><div class="r t"><span>合計</span><span>￥1,150</span></div></div><div class="mr"><div class="C">喫茶 こかげ</div><div class="c">12月4日 14:30</div><div class="d"></div><div class="r t"><span>合計</span><span>￥1,150</span></div></div></div><div class="warn"><svg><use href="#warn"/></svg><span>同じ日・同じ金額の「喫茶 こかげ」がもう1枚あります</span></div></div>
+     <h3>2回入れたら知らせる</h3>
+     <p>同じレシートを2回入れると知らせます。会計ソフトに二重に入るのを防げます。</p>
+    </article>
+    <article class="card">
+     <div class="art v"><div class="stack"><div class="mr"><i class="bars"></i></div><div class="mr"><i class="bars"></i></div><div class="mr"><div class="C">ことり印刷所</div><div class="d"></div><div class="r t"><span>合計</span><span>￥4,950</span></div></div></div><span class="cnt">PDF 12ページ → 12枚</span></div>
+     <h3>まとめて入れる</h3>
+     <p>iPhone は続けて何枚でも撮れます。Mac は写真と PDF をフォルダごと落とせます。</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec dark" id="check">
+  <div class="wrap split">
+   <div>
+    <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロの決めごと</p>
+    <h2><span>検算を先に見せる</span><span>見るのは橙の物だけ</span></h2>
+    <p class="lede">「税抜 + 税 = 税込」が合えば緑の丸。合わなければ橙の三角と、その理由。色だけでなく、形でも分けています。</p>
+    <div class="legend">
+     <div><svg style="color:#3DD07F"><use href="#ok"/></svg>検算が合った</div>
+     <div><svg style="color:#FF9F43"><use href="#warn"/></svg>見てほしい。理由を添えて出します</div>
+     <div><svg style="color:#FF6B5E"><use href="#bad"/></svg>読めなかった。読み直しを選べます</div>
+    </div>
+   </div>
+   <div>
+    <div class="list" id="list"></div>
+    <p class="smp">見本のレシートです</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="export">
+  <div class="wrap">
+   <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロの決めごと</p>
+   <h2><span>押した物だけを</span><span>書き出す</span></h2>
+   <p class="lede">読み取った値は、あなたが「確認した」を押すまで下書きのままです。確かめた物だけが、ファイルになります。</p>
+   <div class="cards">
+    <article class="card">
+     <div class="art"><div class="kbd" aria-hidden="true"><span class="key">command</span><span>+</span><span class="key">return</span></div></div>
+     <h3>確かめて、次の1枚へ</h3>
+     <p>Mac は command + return、iPhone は「確認した」。押すと、次の未確認の1枚が開きます。</p>
+    </article>
+    <article class="card">
+     <div class="art"><div class="tbl" aria-hidden="true"><div><span>日付</span><span>店名</span><span>勘定科目</span><span>合計</span></div><div><span>12/07</span><span>まるたけ商店</span><span>消耗品費</span><span>657</span></div><div><span>12/02</span><span>こもれび書房</span><span>新聞図書費</span><span>3,300</span></div><div><span>12/01</span><span>みどり台ハイヤー</span><span>旅費交通費</span><span>2,420</span></div><div><span>11/28</span><span>ことり印刷所</span><span>広告宣伝費</span><span>4,950</span></div></div></div>
+     <h3>表計算で開ける CSV</h3>
+     <p>Excel や Numbers で開けます。会計ソフト向けの形も、書き出しの画面で選べます。</p>
+    </article>
+    <article class="card">
+     <div class="art"><div class="files" aria-hidden="true"><div><svg><use href="#img"/></svg><span>20261207_まるたけ商店_657.jpg</span></div><div><svg><use href="#img"/></svg><span>20261202_こもれび書房_3300.jpg</span></div><div><svg><use href="#img"/></svg><span>20261201_みどり台ハイヤー_2420.jpg</span></div><div><svg><use href="#img"/></svg><span>20261128_ことり印刷所_4950.jpg</span></div></div></div>
+     <h3>画像は名前を付けてまとめる</h3>
+     <p>「日付_店名_金額」の名前を付け、CSV と一緒に1つの ZIP にします。</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="private" style="padding-top:0">
+  <div class="wrap">
+   <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロの決めごと</p>
+   <h2><span>読み取りは</span><span>端末の中だけ</span></h2>
+   <p class="lede">レシートには、店の名前も、買った物も、金額も載っています。だから、外に送らない作りにしました。</p>
+   <div class="priv">
+    <div class="pv"><i><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M9.3 10.8l1.9 1.9 3.6-3.8"/></svg></i><div><h3>画像も金額も、外に送らない</h3><p>読み取りは iPhone と Mac の中で行います。</p></div></div>
+    <div class="pv"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg></i><div><h3>会員登録なし</h3><p>アカウントも、インターネットの接続も要りません。</p></div></div>
+    <div class="pv"><i><svg viewBox="0 0 24 24"><path d="M2.5 9.2a14 14 0 0 1 19 0M5.6 12.6a9.4 9.4 0 0 1 12.8 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.4" r=".9"/><path d="M4 3l16 18"/></svg></i><div><h3>Mac 版は通信の権限なし</h3><p>通信の権限を付けていません。購入を確かめる時だけ、Mac が <span class="nw">App Store</span> とやり取りします。</p></div></div>
+    <div class="pv"><i><svg viewBox="0 0 24 24"><path d="M7 18.5h10.4a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg></i><div><h3>iCloud バックアップについて</h3><p>iPhone で iCloud バックアップを使っている時は、バックアップに領収書の画像と一覧が入ります。</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec price" id="price">
+  <div class="wrap split">
+   <div>
+    <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>料金</p>
+    <h2><span>毎月20枚まで</span><span>無料で読める</span></h2>
+    <div class="plans">
+     <div class="plan"><div class="top"><span class="big">0<small>円</small></span><span class="what">毎月20枚まで</span></div><ul><li>確認・直し・書き出しは、枚数に関係なく使えます</li><li>読めなかった物と、読み直しは数えません</li><li>20枚を超えた分は「来月に読む」に入ります</li></ul></div>
+     <div class="plan buy"><div class="top"><span class="big">2,980<small>円</small></span><span class="what">買い切り</span></div><ul><li>枚数の制限がなくなります</li><li>1回の購入で、同じ Apple Account の iPhone と Mac の両方で使えます</li><li>月額の料金はありません</li></ul></div>
+    </div>
+    <a class="cta pc" href="https://apps.apple.com/jp/app/id6846058329">App Store で無料で入手<svg aria-hidden="true"><use href="#go"/></svg></a>
+   </div>
+   <div class="shots">
+    <img class="m" src="img/mac.jpg" width="1600" height="960" alt="Mac 版の画面。左に領収書の一覧、真ん中にレシートの画像、右に読み取った値と検算の結果">
+    <img class="p" src="img/iphone.jpg" width="640" height="1391" alt="iPhone 版の画面。上にレシートの画像、下に読み取った値と「確認した」のボタン">
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="faq">
+  <div class="wrap faq">
+   <div>
+    <h2>よくある質問</h2>
+    <div style="margin-top:20px">
+     <details><summary>iPhone と Mac の一覧は、つながっていますか</summary><p>つながっていません。iPhone と Mac のそれぞれで読み取り、それぞれで書き出します。同じレシートを両方に入れると、会計ソフトに2回入ることがあります。</p></details>
+     <details><summary>うまく読めないレシートはありますか</summary><p>手書き・かすれた印字・折れや影のある物は、読み違えることがあります。書き出す前に、金額と日付を確かめてください。値の欄を選んでから画像の文字を押すと、その文字を入れられます。</p></details>
+     <details><summary>PDF も読めますか</summary><p>読めます。何ページもある PDF は、1ページを1枚として読み取ります。パスワードの付いた PDF は、パスワードを外してから入れてください。</p></details>
+     <details><summary>使える機種は</summary><p>iPhone は iOS 26 以降。Mac は macOS 26 以降の、Apple シリコン(M1 以降)を搭載した Mac です。</p></details>
+     <details><summary>レシートの画像は、どこかに送られますか</summary><p>送りません。読み取りは iPhone と Mac の中だけで行います。通信するのは、買い切り版の値段を見る時・買う時・買ったかを確かめる時に、端末が <span class="nw">App Store</span> とやり取りする時だけです。</p></details>
+    </div>
+    <a class="more" href="https://sites.google.com/view/reshizero-noct">ほかの質問とお問い合わせ →</a>
+   </div>
+   <svg class="ic big" aria-hidden="true"><use href="#icon" width="100%" height="100%"/></svg>
+  </div>
+ </section>
+
+ <section class="last" id="get">
+  <span class="eye l" aria-hidden="true"></span><span class="eye r" aria-hidden="true"></span>
+  <h2><span>机の上のレシートを</span><span>ゼロに</span></h2>
+  <a class="cta" href="https://apps.apple.com/jp/app/id6846058329">App Store で無料で入手<svg aria-hidden="true"><use href="#go"/></svg></a>
+  <p class="req">iOS 26 以降、macOS 26 以降(Apple シリコン)</p>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a class="brand" href="#top"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a><p style="margin-top:8px">レシートを読み取って、経費の表にするアプリ</p></div>
+   <div><h3>サポート</h3><nav><a href="https://sites.google.com/view/reshizero-noct">サポート</a><a href="https://sites.google.com/view/reshizero-noct/privacy">プライバシーポリシー</a><a href="https://sites.google.com/view/reshizero-noct/tokushoho">特定商取引法に基づく表示</a></nav></div>
+   <div><h3>同じ作者のアプリ</h3><nav><a href="https://apps.apple.com/jp/app/id6843862780">コトドメ(Mac の文字起こし)</a></nav></div>
+  </div>
+  <p class="copy">2026 noct</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TAG={store:'店名',date:'日付',reg:'登録番号',total:'合計',t8:'8%',t10:'10%'};
+const SIDE={date:'r'};
+const cell=s=>{const[t,k]=s.split('|');return k?`<span class="f" data-k="${k}" data-tag="${TAG[k]}"${SIDE[k]?` data-side="${SIDE[k]}"`:''}>${t}</span>`:t};
+const line=l=>{
+ if(l==='-')return'<div class="d"></div>';
+ if(l==='_')return'<div class="g"></div>';
+ if(Array.isArray(l)){const t=l[0].startsWith('t:');return`<div class="r${t?' t':''}"><span>${cell(t?l[0].slice(2):l[0])}</span><span>${cell(l[1])}</span></div>`}
+ const m=l.match(/^([cC]):(.*)$/);return`<div class="${m[1]}">${cell(m[2])}</div>`;
+};
+const R=[
+ {lines:['C:まるたけ商店|store','c:東京都みどり区本町4-5-6','c:電話 03-0000-0202','c:登録番号 T9876543210987|reg','-',['2026年12月 7日(月)|date','18:02'],['レジ 01','No.0418'],'-',['麦茶 600ml ※','￥108'],['会議用お菓子 ※','￥324'],['紙コップ 50個','￥220'],['レジ袋 大','￥5'],'-',['小計','￥657'],['t:合計','￥657|total'],['(8%対象','￥432)|t8'],['(内消費税等','￥32)'],['(10%対象','￥225)|t10'],['(内消費税等','￥20)'],'-',['現金','￥1,000'],['お釣り','￥343'],'_','c:※は軽減税率の対象です'],
+  v:{store:'まるたけ商店',date:'2026/12/07',total:'657 円',acct:'消耗品費',tax:'10% と 8%、登録番号あり'},
+  ok:['10%　税抜 205 + 税 20 = 225円','8%　税抜 400 + 税 32 = 432円']},
+ {lines:['C:こもれび書房|store','c:みどり台本店','c:登録番号 T2468013579024|reg','-',['2026年12月 2日(水)|date','19:20'],['レジ 03','No.0077'],'-',['はじめての帳簿','￥1,760'],['青色申告の手引き','￥1,540'],'-',['t:合計','￥3,300|total'],['(10%対象','￥3,300)|t10'],['(内消費税等','￥300)'],'-','c:ありがとうございました'],
+  v:{store:'こもれび書房',date:'2026/12/02',total:'3,800 円',acct:'新聞図書費',tax:'10%、登録番号あり'},
+  warn:'内訳の合計 3,300円 が、合計 3,800円 と合いません',fix:'3,300 円',
+  ok:['10%　税抜 3,000 + 税 300 = 3,300円']}
+];
+const ORDER=['store','date','reg','total','t8','t10'];
+const ROW={store:'store',date:'date',total:'total'};
+const ICON={read:'wait',ok:'ok',warn:'warn'};
+const win=$('win'),im=$('im'),rcw=$('rcw'),rc=$('rc'),ck=$('ck'),tap=$('tap'),face=$('face');
+const dd=k=>$('r-'+k).querySelector('dd');
+let vis=true;
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.15});
+io.observe(win);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=async ms=>{while(!vis||document.hidden)await sleep(400);await sleep(ms)};
+const setCk=(s,title,lines)=>{ck.dataset.s=s;ck.innerHTML=`<b><svg><use href="#${ICON[s]}"/></svg><span>${title}</span></b><p>${lines.join('<br>')}</p>`};
+const fill=(k,v)=>{const d=dd(k);d.innerHTML=v;d.classList.add('fl');setTimeout(()=>d.classList.remove('fl'),500)};
+const look=el=>{const h=im.clientHeight,H=rc.offsetHeight+44;let y=el.offsetTop+el.offsetHeight/2-h/2;y=Math.max(0,Math.min(y,H-h));rc.style.transform=`translateY(${-y}px)`};
+const point=el=>{const w=win.getBoundingClientRect(),b=el.getBoundingClientRect();tap.style.left=(b.left-w.left+b.width/2)+'px';tap.style.top=(b.top-w.top+b.height/2)+'px'};
+const press=async el=>{el.classList.add('k');await wait(160);el.classList.remove('k')};
+const left=n=>document.querySelectorAll('.left').forEach(e=>e.textContent=n);
+const reset=r=>{rc.innerHTML=r.lines.map(line).join('');rc.style.transform='';['total','date','store','acct','tax'].forEach(k=>dd(k).innerHTML='');setCk('read','読み取っています',[''])};
+
+async function play(r,n){
+ left(n);reset(r);
+ rcw.className='rcw';void rcw.offsetWidth;rcw.classList.add('in');
+ await wait(750);
+ $('scan').classList.add('go');await wait(1000);$('scan').classList.remove('go');
+ for(const k of ORDER){const el=rc.querySelector(`[data-k="${k}"]`);if(!el)continue;look(el);el.classList.add('on');if(ROW[k])fill(ROW[k],r.v[k]);await wait(420)}
+ fill('acct',r.v.acct);await wait(260);fill('tax',r.v.tax);await wait(380);
+ if(r.warn){
+  setCk('warn','検算が合いません',[r.warn]);await wait(1500);
+  const row=$('r-total');tap.classList.add('v');point(row.querySelector('dd'));await wait(800);await press(tap);row.classList.add('sel');
+  const tf=rc.querySelector('[data-k="total"]');look(tf);$('hint').classList.add('v');await wait(700);
+  point(tf);await wait(850);await press(tap);tf.classList.add('sel');
+  dd('total').innerHTML=`<s>3,800</s>${r.fix}`;dd('total').classList.add('fl');await wait(500);
+  setCk('ok','検算が合いました',r.ok);row.classList.remove('sel');$('hint').classList.remove('v');dd('total').classList.remove('fl');
+  await wait(1300);point($('okb'));await wait(800);
+ }else{setCk('ok','検算が合いました',r.ok);await wait(1700)}
+ $('okb').classList.add('p');$('k1').classList.add('p');$('k2').classList.add('p');if(r.warn)tap.classList.add('k');face.classList.add('blink');
+ await wait(170);
+ $('okb').classList.remove('p');$('k1').classList.remove('p');$('k2').classList.remove('p');tap.classList.remove('k');face.classList.remove('blink');
+ tap.classList.remove('v');
+ rcw.classList.add('out');left(n-1);await wait(900);
+}
+
+function still(r){
+ reset(r);rcw.className='rcw in';
+ rc.querySelectorAll('.f').forEach(e=>e.classList.add('on'));
+ Object.entries(r.v).forEach(([k,v])=>dd(k).innerHTML=v);
+ setCk('ok','検算が合いました',r.ok);
+}
+
+/* 検算の一覧(見本) */
+const L=[
+ ['ok','コハル文具','12/8','1,100円'],['ok','まるたけ商店','12/7','657円'],['ok','喫茶 こかげ','12/4','1,150円'],
+ ['warn','ひかりパーク','12/3','1,320円','内訳の合計 1,820円 が、合計 1,320円 と合いません'],
+ ['ok','こもれび書房','12/2','3,300円'],['ok','みどり台ハイヤー','12/1','2,420円'],['ok','ことり印刷所','11/28','4,950円']
+];
+const C={ok:'#17884A',warn:'#C4610A'};
+$('list').innerHTML='<h3>確認する(7)</h3>'+L.map(([s,n,d,a,w])=>`<div class="it${s==='warn'?' w':''}"><svg style="color:${C[s]}"><use href="#${s}"/></svg><b>${n}</b><span>${d}　${a}</span>${w?`<span class="why">${w}</span>`:''}</div>`).join('');
+
+const hdr=$('hdr');
+const io2=new IntersectionObserver(es=>hdr.classList.toggle('hide',es[0].isIntersecting));
+io2.observe($('cta1'));
+const CH=d=>`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+document.querySelectorAll('.cards').forEach(c=>{
+ c.tabIndex=0;c.setAttribute('aria-label','機能の札。左右のキーで送れます');
+ const n=document.createElement('div');n.className='cnav';
+ n.innerHTML=`<button type="button" aria-label="前の札">${CH('M10 3 5 8l5 5')}</button><button type="button" aria-label="次の札">${CH('M6 3l5 5-5 5')}</button>`;
+ c.after(n);
+ const go=d=>c.scrollBy({left:d*c.clientWidth*.84,behavior:'smooth'});
+ n.children[0].addEventListener('click',()=>go(-1));n.children[1].addEventListener('click',()=>go(1));
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+});
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){still(R[0])}
+else{(async()=>{for(;;){await play(R[0],4);await play(R[1],3)}})()}
+}
+</script>
+</body>
+</html>
