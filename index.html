@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>レシゼロ: レシート・領収書の読み取りと管理(iPhone・Mac)</title>
-<meta name="claude:search" content="レシートの写真や PDF から日付・合計・店名・税の内訳を読み取り、検算して CSV に書き出す iPhone と Mac のアプリ「レシゼロ」の紹介ページ。朱色の顔の口の中で、見本のレシートを読み取って確認するまでの動きが流れる。機能、検算の印、外に送らない作り、料金、よくある質問を載せた、アプリのランディングページ。">
+<meta name="claude:search" content="レシートの写真や PDF から日付・合計・店名・税の内訳を読み取り、検算して CSV に書き出す iPhone と Mac のアプリ「レシゼロ」の紹介ページ。朱色の顔の口の中で、見本のレシートを読み取って確認するまでの動きが流れる。機能、検算の印、端末の中だけで読み取る作り、料金、よくある質問を載せた、アプリのランディングページ。">
 <meta name="description" content="レシートを撮るか Mac の窓に落とすと、日付・合計・店名・税の内訳を読み取り、検算して CSV に書き出します。読み取りは iPhone と Mac の中だけ。毎月20枚まで無料、買い切り 2,980円。">
 <meta property="og:title" content="レシゼロ: レシートを入れるだけ、確定申告の経費が片づく">
 <meta property="og:description" content="iPhone と Mac のレシート読み取りアプリ。読み取りは端末の中だけ。毎月20枚まで無料。">
@@ -565,11 +565,12 @@ kbd{display:inline-block;padding:0 7px;margin-inline:1px;border-radius:6px;backg
   <div class="wrap">
    <p class="lab"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロの決めごと</p>
    <h2><span>読み取りは</span><span>端末の中だけ</span></h2>
-   <p class="lede">レシートには、店の名前も、買った物も、金額も載っています。だから、外に送らない作りにしました。</p>
+   <p class="lede">レシートには、店の名前も、買った物も、金額も載っています。だから、端末の中だけで読み取る作りにしました。</p>
    <div class="priv">
-    <div class="pv"><i><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M9.3 10.8l1.9 1.9 3.6-3.8"/></svg></i><div><h3>画像も金額も、外に送らない</h3><p>読み取りは iPhone と Mac の中で行います。</p></div></div>
+    <div class="pv"><i><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M9.3 10.8l1.9 1.9 3.6-3.8"/></svg></i><div><h3>読み取りに、外のサーバーを使わない</h3><p>読み取りは iPhone と Mac の中で行います。</p></div></div>
     <div class="pv"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/><path d="M3.5 3.5l17 17"/></svg></i><div><h3>会員登録なし</h3><p>アカウントも、インターネットの接続も要りません。</p></div></div>
     <div class="pv"><i><svg viewBox="0 0 24 24"><path d="M2.5 9.2a14 14 0 0 1 19 0M5.6 12.6a9.4 9.4 0 0 1 12.8 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.4" r=".9"/><path d="M4 3l16 18"/></svg></i><div><h3>Mac 版は通信の権限なし</h3><p>通信の権限を付けていません。購入を確かめる時だけ、Mac が <span class="nw">App Store</span> とやり取りします。</p></div></div>
+    <div class="pv"><i><svg viewBox="0 0 24 24"><path d="M4.6 10.4a7.8 7.8 0 0 1 14-2.6"/><path d="M19 3.6v4.4h-4.4"/><path d="M19.4 13.6a7.8 7.8 0 0 1-14 2.6"/><path d="M5 20.4V16h4.4"/></svg></i><div><h3>iCloud で同期について</h3><p>はじめはオフです。オンにした時だけ、一覧と画像を自分の iCloud Drive に置きます。開発者は見られません。</p></div></div>
     <div class="pv"><i><svg viewBox="0 0 24 24"><path d="M7 18.5h10.4a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg></i><div><h3>iCloud バックアップについて</h3><p>iPhone で iCloud バックアップを使っている時は、バックアップに領収書の画像と一覧が入ります。</p></div></div>
    </div>
   </div>
@@ -603,7 +604,7 @@ kbd{display:inline-block;padding:0 7px;margin-inline:1px;border-radius:6px;backg
      <details><summary>うまく読めないレシートはありますか</summary><p>手書き・かすれた印字・折れや影のある物は、読み違えることがあります。書き出す前に、金額と日付を確かめてください。値の欄を選んでから画像の文字を押すと、その文字を入れられます。</p></details>
      <details><summary>PDF も読めますか</summary><p>読めます。何ページもある PDF は、1ページを1枚として読み取ります。パスワードの付いた PDF は、パスワードを外してから入れてください。</p></details>
      <details><summary>使える機種は</summary><p>iPhone は iOS 26 以降。Mac は macOS 26 以降の、Apple シリコン(M1 以降)を搭載した Mac です。</p></details>
-     <details><summary>レシートの画像は、どこかに送られますか</summary><p>送りません。読み取りは iPhone と Mac の中だけで行います。通信するのは、買い切り版の値段を見る時・買う時・買ったかを確かめる時に、端末が <span class="nw">App Store</span> とやり取りする時だけです。</p></details>
+     <details><summary>レシートの画像は、どこかに送られますか</summary><p>開発者には送りません。読み取りは iPhone と Mac の中だけで行います。「iCloud で同期」をオンにした時だけ、一覧と画像が自分の iCloud Drive に入ります。ほかに通信するのは、買い切り版の値段を見る時・買う時・買ったかを確かめる時に、端末が <span class="nw">App Store</span> とやり取りする時だけです。</p></details>
     </div>
     <a class="more" href="https://sites.google.com/view/reshizero-noct">ほかの質問とお問い合わせ →</a>
    </div>
