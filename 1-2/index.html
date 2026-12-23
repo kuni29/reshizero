@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>レシゼロ 1.2 の画面</title>
+<meta name="description" content="レシート読み取りアプリ「レシゼロ」の、開発中の版 1.2 の画面です。金額の計算が合い、日付と店名も入ったレシートを店ごとに並べ、画像と見くらべてまとめて確認できます。">
+<meta property="og:title" content="レシゼロ 1.2 の画面"><meta property="og:description" content="レシート読み取りアプリ「レシゼロ」の、開発中の版 1.2 の画面です。金額の計算が合い、日付と店名も入ったレシートを店ごとに並べ、画像と見くらべてまとめて確認できます。"><meta property="og:image" content="https://kuni29.github.io/reshizero/1-2/mac.jpg"><meta property="og:url" content="https://kuni29.github.io/reshizero/1-2/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;
+--shu:#FF4B2B;
+--bg:light-dark(#FFFFFF,#121317);
+--ink:light-dark(#23242E,#F2F0EC);
+--sub:light-dark(#5E606B,#A9AAB4);
+--line:light-dark(#ECE9E4,#2C2D35);
+--card:light-dark(#FFF3EF,#1C1D23);
+--accent:light-dark(#D1361A,#FF7357);
+--face:#FF4B2B;
+--face-ink:#23242E;
+--on-face:#23242E;
+--on-mouth:rgba(255,255,255,.82);
+--ie:light-dark(#23242E,#FF4B2B);
+--win:light-dark(#F3F3F5,#1F2026);
+--win2:light-dark(#FFFFFF,#27282F);
+--imgbg:light-dark(#E4E4E8,#2E2F36);
+--ok:light-dark(#17884A,#3DD07F);
+--warn:light-dark(#B85A07,#FF9F43);
+--bad:light-dark(#D12B1E,#FF6B5E);
+--blue:light-dark(#007AFF,#0A84FF);
+--ig1:light-dark(#FF5A3B,#2C2D33);--ig2:light-dark(#FF3C1A,#141519);
+--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--font);overflow-x:clip;word-break:auto-phrase;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{margin:0;font-weight:800;font-feature-settings:"palt";text-wrap:balance}p{margin:0 0 1em}
+.nw{white-space:nowrap}.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+header{position:sticky;top:0;z-index:20;background:#FF4B2B;color:#23242E}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}.brand .ic{width:34px;height:34px;display:block}
+header .brand .ic{border-radius:9px;box-shadow:0 0 0 2px rgba(35,36,46,.16)}
+.small{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#23242E;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+/* 顔: 目の間に題、口の中に先に答え */
+.face{background:#FF4B2B;color:#23242E;padding:26px 0 0;overflow:hidden}
+.face .wrap{max-width:900px}
+.crumb{font-size:14px;font-weight:600;margin:0 0 14px;text-align:center}.crumb a{display:inline-block;padding:10px 0}
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(8px,2.6vw,34px)}
+.eye{width:clamp(28px,7.6vw,76px);aspect-ratio:1;border-radius:50%;background:#23242E;position:relative}
+.eye::after{content:"";position:absolute;left:14%;top:18%;width:33%;height:33%;border-radius:50%;background:#fff}
+h1{font-size:clamp(18px,5.6vw,46px);line-height:1.28;text-align:center}h1 span{display:block;white-space:nowrap}
+.mouth{margin:26px auto 0;color:#fff;background:#23242E;border-radius:34px 34px 0 0/30px 30px 0 0;padding:clamp(30px,5vw,46px) clamp(20px,5vw,52px) 30px;position:relative}
+.mouth::before{content:"";position:absolute;left:34px;right:34px;top:-1px;height:20px;background:#FF4B2B;border-radius:0 0 50% 50%/0 0 100% 100%}
+.mouth h2{font-size:15px;color:#FF8A6E;margin-bottom:10px;letter-spacing:.04em}
+.mouth ul{margin:0;padding:0;list-style:none}.mouth li{padding:13px 0;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(16px,2.3vw,19px);line-height:1.7;font-weight:600}.mouth li:first-child{border:0}
+.mouth b{color:#FFB09E}
+main{max-width:760px;margin-inline:auto;padding:14px 20px 20px}
+main h2{font-size:clamp(22px,4.4vw,30px);line-height:1.4;margin:62px 0 16px}main h3{font-size:19px;margin:32px 0 8px}
+.meta{font-size:14px;color:var(--sub);margin:24px 0 0}
+.tbl{overflow-x:auto;margin:18px 0 22px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--sub);font-weight:700}td:first-child{font-weight:700}td small{font-size:14px;color:var(--sub)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--card);border-radius:18px;padding:20px 22px;margin:22px 0}.note p:last-child{margin:0}.note b{display:block;margin-bottom:4px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}ol.steps>li{counter-increment:s;padding:0 0 26px 58px;position:relative}ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:#FF4B2B;color:#23242E;font-weight:800;display:grid;place-items:center}ol.steps h3{margin:4px 0 6px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 20px;margin:20px 0}.big strong{display:block;font-size:clamp(30px,6vw,42px);line-height:1.2;font-variant-numeric:tabular-nums}.big span{font-size:14px;color:var(--sub)}
+video{display:block;width:100%;height:auto;border-radius:20px;background:#FF4B2B;margin:22px 0 8px}.cap{font-size:14px;color:var(--sub)}
+.act{margin:70px 0 10px;background:#FF4B2B;color:#23242E;border-radius:28px;padding:34px clamp(22px,5vw,44px)}.act h2{margin:0 0 10px}.act p{margin-bottom:20px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:#23242E;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.src{font-size:14px;line-height:1.75;color:var(--sub);margin:0;padding-left:1.3em}.src li{margin-bottom:6px;overflow-wrap:anywhere}
+.more{display:grid;gap:0;margin:0;padding:0;list-style:none}.more a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding-block:48px 56px;font-size:14px;color:var(--sub)}footer h3{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}.ft nav{display:flex;flex-wrap:wrap;gap:8px 22px}.ft nav a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.ft .brand{color:var(--ink)}.copy{margin-top:26px;font-size:13px}
+:where(a,video):focus-visible{outline:3px solid #007AFF;outline-offset:3px;border-radius:6px}
+td:last-child,th:last-child{padding-right:0}
+main ul:not([class]){margin:0 0 1em;padding-left:1.3em}main ul:not([class]) li{margin-bottom:6px}
+.fig{margin:22px 0}.fig svg{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto}.fig figcaption{font-size:14px;color:var(--sub);margin-top:10px;text-align:center}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FF4B2B;color:#23242E;font-weight:800;font-size:15px;line-height:1}
+tr.now td{background:var(--card)}tr.now td:first-child{padding-left:10px}tr.now td:last-child{padding-right:10px}
+.ref{font-size:14px;line-height:1.7;color:var(--sub)}.meta+p{margin-top:14px}
+@media(max-width:560px){table{font-size:15px}th,td{padding-right:8px}th{font-size:13px}}
+/* このページだけの物: 画面の写真 */
+main{max-width:1080px}
+main>p,main>h2,main>ul{max-width:760px}
+.wide{margin-block:26px 10px}.wide figcaption{font-size:14px;line-height:1.75;color:var(--sub);max-width:760px;margin:14px auto 0}
+.wide img,.wide video{display:block;width:100%;height:auto}
+.desk{background:var(--shu);border-radius:28px;padding:clamp(12px,4vw,48px)}
+.desk img{border-radius:clamp(8px,1.4vw,16px);box-shadow:0 24px 50px -18px rgba(0,0,0,.45)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px clamp(20px,4vw,48px);align-items:start}
+.pair figure{margin:0}.pair figure>div{background:var(--shu);border-radius:28px;padding:clamp(22px,4vw,40px) 0 0;overflow:hidden}
+.phone{display:block;width:min(74%,300px)!important;margin-inline:auto;background:#23242E;padding:8px 8px 0;border-radius:40px 40px 0 0}
+.phone img,.phone video{border-radius:32px 32px 0 0;margin:0;background:none}
+.film{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--shu);color:#23242E;border-radius:28px;padding:clamp(22px,4vw,44px)}
+.film video{border-radius:34px;border:8px solid #23242E;background:#23242E;margin:0}
+.film h3{font-size:clamp(20px,2.6vw,26px);line-height:1.45;margin:0 0 18px}
+.film ol{margin:0;padding:0;list-style:none;counter-reset:s}.film li{counter-increment:s;position:relative;padding:0 0 14px 44px;font-weight:600;line-height:1.7}
+.film li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#23242E;color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;line-height:1}
+@media(max-width:700px){.film{grid-template-columns:1fr}.film video{max-width:280px;margin-inline:auto}}
+.film h2{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:0 0 18px;color:#23242E}.film .cap{color:#23242E;margin:10px 0 0}
+.pair figcaption{font-size:15px;line-height:1.75;color:var(--sub);margin-top:14px}.pair figcaption b{display:block;color:var(--ink)}
+.keep{margin:0;padding:0;list-style:none}.keep li{padding:16px 0;border-top:1px solid var(--line)}.keep b{display:block}
+.crumb{margin-top:0}
+main>figure.wide{margin-inline:0;max-width:1080px}
+@media(min-width:700px){.pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:1000px){.pair{gap:20px}.pair figcaption{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ig1)"/><stop offset="1" style="stop-color:var(--ig2)"/></linearGradient>
+  <clipPath id="isq"><rect x="72" y="143" width="880" height="880" rx="200"/></clipPath>
+  <symbol id="icon" viewBox="72 143 880 880">
+   <g clip-path="url(#isq)">
+    <rect x="72" y="143" width="880" height="880" fill="url(#ig)"/>
+    <path style="fill:var(--ie)" d="M240 366 Q512 436 784 366 C822 355 848 388 836 428 C796 560 664 636 512 636 C360 636 228 560 188 428 C176 388 202 355 240 366Z"/>
+    <circle style="fill:var(--ie)" cx="221.8" cy="295.1" r="48.9"/><circle style="fill:var(--ie)" cx="802.2" cy="295.1" r="48.9"/>
+    <circle fill="#fff" cx="204.1" cy="280.6" r="15.6"/><circle fill="#fff" cx="784.5" cy="280.6" r="15.6"/>
+    <path fill="#F6F5F1" d="M292 560 C292 528 318 502 350 502 L674 502 C706 502 732 528 732 560 L732 920 L677 844 L622 920 L567 844 L512 920 L457 844 L402 920 L347 844 L292 920Z"/>
+    <rect x="352" y="567" width="148" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="567" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="647" width="196" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="647" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="733" width="320" height="46" rx="23" fill="#23242E"/>
+   </g>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14.2 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 20 20"><path d="M10 2.4a1.4 1.4 0 0 1 1.2.7l7.4 12.8a1.4 1.4 0 0 1-1.2 2.1H2.6a1.4 1.4 0 0 1-1.2-2.1L8.8 3.1a1.4 1.4 0 0 1 1.2-.7z" fill="currentColor"/><path d="M10 7.6v4.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.2" fill="#fff"/></symbol>
+  <symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="wait" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></symbol>
+  <symbol id="img" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.2" cy="8" r="1.6" fill="currentColor"/><path d="M3.5 15l4.3-4 3 2.6 2.4-2 3.3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="zip" viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 4.2h1.6M9.2 6.6h1.6M9.2 9h1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="8.5" y="11" width="3" height="3.8" rx=".9" fill="currentColor"/></symbol>
+  <symbol id="go" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<header><div class="wrap hd"><a class="brand" href="../" aria-label="レシゼロ"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a><a class="small" href="https://apps.apple.com/jp/app/id6846058329">無料で入手</a></div></header>
+<div class="face"><div class="wrap">
+<p class="crumb">レシゼロ 1.2 の画面<span class="nw">(2027年1月後半に公開予定)</span></p>
+<div class="top"><i class="eye" aria-hidden="true"></i><h1><span>1年分のレシートを</span><span>店ごとにまとめて確認</span></h1><i class="eye" aria-hidden="true"></i></div>
+<div class="mouth"><h2>1.2 で変わること</h2><ul><li>いまの版は、100枚あれば100枚を<b>1枚ずつ</b>開いて確認します。</li><li>1.2 では、金額の計算が合い、日付と店名も入ったレシートを<b>店ごとに並べ</b>ます。画像と見くらべて、一度に確認できます。</li><li>開発中の版にレシートの写真100枚を入れると、1枚ずつ開く物は<b>10枚</b>でした。残りの90枚は、店ごとの一覧で画像と見くらべます。</li></ul></div>
+</div></div>
+<main>
+<p class="meta">レシゼロは、レシートの写真から日付・店名・金額・税を読み取る、iPhone と Mac のアプリです。このページの画面は、開発中の 1.2 を動かして撮りました。画面に写っているレシートは、店も金額も架空の見本です。公開する版では、画面が変わることがあります。</p>
+
+<div class="film wide">
+<video id="film" controls muted loop playsinline preload="metadata" poster="confirm.jpg" width="640" height="1390" aria-label="iPhone で13枚をまとめて確認する動画。音はありません"><source src="confirm.mp4" type="video/mp4"></video>
+<div><h2>13枚を<span class="nw">一度に確認する</span></h2>
+<ol><li>「まとめて確認」を押すと、13枚が店ごとに並びます。</li><li>行を押すと、レシートの画像が開きます。読み取った所に、枠が付きます。</li><li>店の科目を「旅費交通費」に直すと、その店の2枚に入ります。</li><li>「13枚を確認した」を押すと、残りは2枚です。</li></ol>
+<p class="cap">22秒の動画です。音はありません。何も動いていない所は切りました。</p></div>
+</div>
+
+<h2>Mac では一覧と画像が並ぶ</h2>
+<p>左に店ごとの一覧、右に選んだレシートの画像が並びます。上下のキーで次の画像へ進み、違う物はスペースキーで印を外します。印を外したレシートは、確認しないまま一覧に残ります。</p>
+<figure class="wide"><div class="desk"><img src="mac.jpg" width="1920" height="1280" loading="lazy" alt="Mac 版のまとめて確認の画面。左に5つの店の13枚が日付と金額で並び、右に喫茶こかげのレシートの画像がある。下に「13枚を確認した」のボタン"></div></figure>
+
+<h2>読み取りから<span class="nw">書き出しまで</span></h2>
+<p>読み取りが終わると、一覧が「確認する」と「検算が合った」に分かれます。検算は、税率ごとの金額と合計が計算で合うかの確かめです。見本の15枚では、2枚が「確認する」に入りました。印刷された金額どうしが合わないレシートと、店の名前が無い領収書です。この2枚は、画像を1枚ずつ開いて確かめます。</p>
+
+<div class="pair wide">
+<figure><div><span class="phone"><img src="list.jpg" width="640" height="1391" loading="lazy" alt="iPhone の一覧の画面。上に「確認する(2)」、下に「検算が合った(13)」と「まとめて確認」のボタンが並ぶ"></span></div><figcaption><b>一覧</b> 見てほしい物には、三角の印が付きます。</figcaption></figure>
+<figure><div><span class="phone"><img src="image.jpg" width="640" height="1391" loading="lazy" alt="iPhone でレシートの画像を開いた画面。店名、登録番号、日付、合計に青い枠と名前が付いている"></span></div><figcaption><b>画像を開いた所</b> 店名・登録番号・日付・合計を、どこから読んだかが分かります。</figcaption></figure>
+<figure><div><span class="phone"><img src="total.jpg" width="640" height="1391" loading="lazy" alt="iPhone の書き出す画面。日付の年に2026年を選び、消耗品費、旅費交通費、会議費、新聞図書費の合計が並ぶ"></span></div><figcaption><b>書き出す所</b> 年を選ぶと、その年の分だけを書き出せます。確認した13枚のうち1枚は2025年の物なので、2026年は12枚です。科目ごとの合計も出ます。</figcaption></figure>
+</div>
+
+<h2>1.2 でも変えないこと</h2>
+<ul class="keep"><li><b>最後は人が確かめる</b>書き出すのは、人が「確認した」を押した物だけです。まとめて確認する時も同じです。</li><li><b>読み取りは端末の中だけ</b>iPhone と Mac の中だけで読み取ります。会員登録も広告もありません。iCloud の同期は、使う人がオンにした時だけ動きます。iPhone の iCloud バックアップを使っている時は、一覧と画像もバックアップに入ります。</li><li><b>月額の料金はない</b>毎月20枚まで無料です。1年分をまとめて入れる時など、それより多く使う時は、<span class="nw">2,980円の買い切り</span>で枚数の制限がなくなります。</li></ul>
+<section class="act"><h2>いま公開している版</h2><p>App Store にある版は、1枚ずつ確認する形です。1.2 は、2027年1月後半に公開する予定です。</p><a class="cta" href="https://apps.apple.com/jp/app/id6846058329">App Store で見る</a></section>
+</main>
+<script>
+(function(){var v=document.getElementById("film");if(!v||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){});o.disconnect()}},{threshold:.4}).observe(v)})();
+</script>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a class="brand" href="../"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a><p style="margin-top:8px">レシートを読み取って、経費の表にするアプリ</p></div>
+   <div><h3>サポート</h3><nav><a href="https://sites.google.com/view/reshizero-noct">サポート</a><a href="https://sites.google.com/view/reshizero-noct/privacy">プライバシーポリシー</a><a href="https://sites.google.com/view/reshizero-noct/tokushoho">特定商取引法に基づく表示</a></nav></div>
+   <div><h3>同じ作者のアプリ</h3><nav><a href="https://apps.apple.com/jp/app/id6843862780">コトドメ(Mac の文字起こし)</a></nav></div>
+  </div>
+  <p class="copy">2026 noct</p>
+ </div>
+</footer>
+</body>
+</html>
