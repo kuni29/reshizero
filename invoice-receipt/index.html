@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インボイスのレシートの見方 宛名なしの領収書と、登録番号の確かめ方 | レシゼロ</title>
+<meta name="description" content="インボイスとして使えるレシートに要る5つの項目を、見本の図で示します。宛名なしの領収書でよい店、T で始まる登録番号の確かめ方、番号が無い時に控除できる割合(2026年10月から70%)を、国税庁の資料をもとにまとめました。">
+<meta property="og:title" content="インボイスのレシート宛名と登録番号の見方"><meta property="og:description" content="インボイスとして使えるレシートに要る5つの項目を、見本の図で示します。宛名なしの領収書でよい店、T で始まる登録番号の確かめ方、番号が無い時に控除できる割合(2026年10月から70%)を、国税庁の資料をもとにまとめました。"><meta property="og:image" content="https://kuni29.github.io/reshizero/img/og.jpg"><meta property="og:url" content="https://kuni29.github.io/reshizero/invoice-receipt/"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kuni29.github.io/reshizero/invoice-receipt/">
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "インボイスのレシート宛名と登録番号の見方", "description": "インボイスとして使えるレシートに要る5つの項目を、見本の図で示します。宛名なしの領収書でよい店、T で始まる登録番号の確かめ方、番号が無い時に控除できる割合(2026年10月から70%)を、国税庁の資料をもとにまとめました。", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "ja", "mainEntityOfPage": "https://kuni29.github.io/reshizero/invoice-receipt/", "image": "https://kuni29.github.io/reshizero/img/og.jpg", "author": {"@type": "Organization", "name": "noct", "url": "https://kuni29.github.io/reshizero/"}, "publisher": {"@type": "Organization", "name": "noct"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "レシゼロ", "item": "https://kuni29.github.io/reshizero/"}, {"@type": "ListItem", "position": 2, "name": "インボイスのレシートと、宛名のない領収書の見方", "item": "https://kuni29.github.io/reshizero/invoice-receipt/"}]}]</script>
+<style>
+:root{color-scheme:light dark;
+--shu:#FF4B2B;
+--bg:light-dark(#FFFFFF,#121317);
+--ink:light-dark(#23242E,#F2F0EC);
+--sub:light-dark(#5E606B,#A9AAB4);
+--line:light-dark(#ECE9E4,#2C2D35);
+--card:light-dark(#FFF3EF,#1C1D23);
+--accent:light-dark(#D1361A,#FF7357);
+--face:#FF4B2B;
+--face-ink:#23242E;
+--on-face:#23242E;
+--on-mouth:rgba(255,255,255,.82);
+--ie:light-dark(#23242E,#FF4B2B);
+--win:light-dark(#F3F3F5,#1F2026);
+--win2:light-dark(#FFFFFF,#27282F);
+--imgbg:light-dark(#E4E4E8,#2E2F36);
+--ok:light-dark(#17884A,#3DD07F);
+--warn:light-dark(#B85A07,#FF9F43);
+--bad:light-dark(#D12B1E,#FF6B5E);
+--blue:light-dark(#007AFF,#0A84FF);
+--ig1:light-dark(#FF5A3B,#2C2D33);--ig2:light-dark(#FF3C1A,#141519);
+--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--font);overflow-x:clip;word-break:auto-phrase;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{margin:0;font-weight:800;font-feature-settings:"palt";text-wrap:balance}p{margin:0 0 1em}
+.nw{white-space:nowrap}.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+header{position:sticky;top:0;z-index:20;background:#FF4B2B;color:#23242E}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}.brand .ic{width:34px;height:34px;display:block}
+header .brand .ic{border-radius:9px;box-shadow:0 0 0 2px rgba(35,36,46,.16)}
+.small{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#23242E;color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+/* 顔: 目の間に題、口の中に先に答え */
+.face{background:#FF4B2B;color:#23242E;padding:26px 0 0;overflow:hidden}
+.face .wrap{max-width:900px}
+.crumb{font-size:14px;font-weight:600;margin:0 0 14px;text-align:center}.crumb a{display:inline-block;padding:10px 0}
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(8px,2.6vw,34px)}
+.eye{width:clamp(28px,7.6vw,76px);aspect-ratio:1;border-radius:50%;background:#23242E;position:relative}
+.eye::after{content:"";position:absolute;left:14%;top:18%;width:33%;height:33%;border-radius:50%;background:#fff}
+h1{font-size:clamp(18px,5.6vw,46px);line-height:1.28;text-align:center}h1 span{display:block;white-space:nowrap}
+.mouth{margin:26px auto 0;color:#fff;background:#23242E;border-radius:34px 34px 0 0/30px 30px 0 0;padding:clamp(30px,5vw,46px) clamp(20px,5vw,52px) 30px;position:relative}
+.mouth::before{content:"";position:absolute;left:34px;right:34px;top:-1px;height:20px;background:#FF4B2B;border-radius:0 0 50% 50%/0 0 100% 100%}
+.mouth h2{font-size:15px;color:#FF8A6E;margin-bottom:10px;letter-spacing:.04em}
+.mouth ul{margin:0;padding:0;list-style:none}.mouth li{padding:13px 0;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(16px,2.3vw,19px);line-height:1.7;font-weight:600}.mouth li:first-child{border:0}
+.mouth b{color:#FFB09E}
+main{max-width:760px;margin-inline:auto;padding:14px 20px 20px}
+main h2{font-size:clamp(22px,4.4vw,30px);line-height:1.4;margin:62px 0 16px}main h3{font-size:19px;margin:32px 0 8px}
+.meta{font-size:14px;color:var(--sub);margin:24px 0 0}
+.tbl{overflow-x:auto;margin:18px 0 22px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--sub);font-weight:700}td:first-child{font-weight:700}td small{font-size:14px;color:var(--sub)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--card);border-radius:18px;padding:20px 22px;margin:22px 0}.note p:last-child{margin:0}.note b{display:block;margin-bottom:4px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}ol.steps>li{counter-increment:s;padding:0 0 26px 58px;position:relative}ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:#FF4B2B;color:#23242E;font-weight:800;display:grid;place-items:center}ol.steps h3{margin:4px 0 6px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 20px;margin:20px 0}.big strong{display:block;font-size:clamp(30px,6vw,42px);line-height:1.2;font-variant-numeric:tabular-nums}.big span{font-size:14px;color:var(--sub)}
+video{display:block;width:100%;height:auto;border-radius:20px;background:#FF4B2B;margin:22px 0 8px}.cap{font-size:14px;color:var(--sub)}
+.act{margin:70px 0 10px;background:#FF4B2B;color:#23242E;border-radius:28px;padding:34px clamp(22px,5vw,44px)}.act h2{margin:0 0 10px}.act p{margin-bottom:20px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:#23242E;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.src{font-size:14px;line-height:1.75;color:var(--sub);margin:0;padding-left:1.3em}.src li{margin-bottom:6px;overflow-wrap:anywhere}
+.more{display:grid;gap:0;margin:0;padding:0;list-style:none}.more a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding-block:48px 56px;font-size:14px;color:var(--sub)}footer h3{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}.ft nav{display:flex;flex-wrap:wrap;gap:8px 22px}.ft nav a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.ft .brand{color:var(--ink)}.copy{margin-top:26px;font-size:13px}
+:where(a,video):focus-visible{outline:3px solid #007AFF;outline-offset:3px;border-radius:6px}
+td:last-child,th:last-child{padding-right:0}
+main ul:not([class]){margin:0 0 1em;padding-left:1.3em}main ul:not([class]) li{margin-bottom:6px}
+.fig{margin:22px 0}.fig svg{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto}.fig figcaption{font-size:14px;color:var(--sub);margin-top:10px;text-align:center}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FF4B2B;color:#23242E;font-weight:800;font-size:15px;line-height:1}
+tr.now td{background:var(--card)}tr.now td:first-child{padding-left:10px}tr.now td:last-child{padding-right:10px}
+.ref{font-size:14px;line-height:1.7;color:var(--sub)}.meta+p{margin-top:14px}
+@media(max-width:560px){table{font-size:15px}th,td{padding-right:8px}th{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ig1)"/><stop offset="1" style="stop-color:var(--ig2)"/></linearGradient>
+  <clipPath id="isq"><rect x="72" y="143" width="880" height="880" rx="200"/></clipPath>
+  <symbol id="icon" viewBox="72 143 880 880">
+   <g clip-path="url(#isq)">
+    <rect x="72" y="143" width="880" height="880" fill="url(#ig)"/>
+    <path style="fill:var(--ie)" d="M240 366 Q512 436 784 366 C822 355 848 388 836 428 C796 560 664 636 512 636 C360 636 228 560 188 428 C176 388 202 355 240 366Z"/>
+    <circle style="fill:var(--ie)" cx="221.8" cy="295.1" r="48.9"/><circle style="fill:var(--ie)" cx="802.2" cy="295.1" r="48.9"/>
+    <circle fill="#fff" cx="204.1" cy="280.6" r="15.6"/><circle fill="#fff" cx="784.5" cy="280.6" r="15.6"/>
+    <path fill="#F6F5F1" d="M292 560 C292 528 318 502 350 502 L674 502 C706 502 732 528 732 560 L732 920 L677 844 L622 920 L567 844 L512 920 L457 844 L402 920 L347 844 L292 920Z"/>
+    <rect x="352" y="567" width="148" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="567" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="647" width="196" height="34" rx="17" fill="#A9AFB8"/><rect x="604" y="647" width="68" height="34" rx="17" fill="#A9AFB8"/><rect x="352" y="733" width="320" height="46" rx="23" fill="#23242E"/>
+   </g>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14.2 7.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 20 20"><path d="M10 2.4a1.4 1.4 0 0 1 1.2.7l7.4 12.8a1.4 1.4 0 0 1-1.2 2.1H2.6a1.4 1.4 0 0 1-1.2-2.1L8.8 3.1a1.4 1.4 0 0 1 1.2-.7z" fill="currentColor"/><path d="M10 7.6v4.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.2" fill="#fff"/></symbol>
+  <symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="wait" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></symbol>
+  <symbol id="img" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.2" cy="8" r="1.6" fill="currentColor"/><path d="M3.5 15l4.3-4 3 2.6 2.4-2 3.3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="zip" viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 4.2h1.6M9.2 6.6h1.6M9.2 9h1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="8.5" y="11" width="3" height="3.8" rx=".9" fill="currentColor"/></symbol>
+  <symbol id="go" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<header><div class="wrap hd"><a class="brand" href="../" aria-label="レシゼロ"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a><a class="small" href="https://apps.apple.com/jp/app/id6846058329">無料で入手</a></div></header>
+<div class="face"><div class="wrap">
+<div class="top"><i class="eye" aria-hidden="true"></i><h1><span>インボイスのレシート</span><span>宛名と登録番号の見方</span></h1><i class="eye" aria-hidden="true"></i></div>
+<div class="mouth"><h2>先に答え</h2><ul><li>スーパー・飲食店・タクシーなどのレシートと領収書は、<b>宛名がなくても</b>インボイスとして使えます。</li><li>先に見るのは、<b>T と13桁の登録番号</b>です。国税庁のサイトで、有効な番号かを確かめられます。</li><li>番号が無い店の分は、2026年10月から2028年9月までは、消費税の<b>70%</b>を差し引けます。</li></ul></div>
+</div></div>
+<main>
+<p class="meta">消費税の申告で、払った消費税を1件ずつ差し引く計算(一般課税)をする人向けのページです。</p>
+<p>消費税の申告をしない人は、番号のあるなしで困ることはありません。簡易課税・2割特例・3割特例の人も、売上の消費税から計算するので同じです。どちらの人も、レシートは所得税の経費の記録として残します。</p>
+<h2>レシートに要る5つの項目</h2>
+<p>レシートの形のインボイスは、正しくは「適格簡易請求書」といいます。次の5つがそろっていれば足ります。</p>
+<figure class="fig"><svg viewBox="0 0 360 466" role="img" aria-label="見本のレシート。1 店の名前と登録番号、2 日付、3 買った物と軽減税率の印、4 税率ごとの合計、5 税率ごとの消費税額の場所を番号で示した図" font-family="inherit" fill="#23242E"><path d="M14 8H312V452l-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-10-8Z" fill="#FBFAF7" stroke="#CFCBC3"/><rect x="30" y="26" width="266" height="58" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 55.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="55.0" r="13" fill="#FF4B2B"/><text x="332" y="60.2" font-size="15" font-weight="800" text-anchor="middle">1</text><rect x="30" y="102" width="266" height="28" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 116.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="116.0" r="13" fill="#FF4B2B"/><text x="332" y="121.2" font-size="15" font-weight="800" text-anchor="middle">2</text><rect x="30" y="146" width="266" height="94" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 193.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="193.0" r="13" fill="#FF4B2B"/><text x="332" y="198.2" font-size="15" font-weight="800" text-anchor="middle">3</text><rect x="30" y="286" width="266" height="26" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 299.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="299.0" r="13" fill="#FF4B2B"/><text x="332" y="304.2" font-size="15" font-weight="800" text-anchor="middle">4</text><rect x="30" y="316" width="266" height="26" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 329.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="329.0" r="13" fill="#FF4B2B"/><text x="332" y="334.2" font-size="15" font-weight="800" text-anchor="middle">5</text><rect x="30" y="346" width="266" height="26" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 359.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="359.0" r="13" fill="#FF4B2B"/><text x="332" y="364.2" font-size="15" font-weight="800" text-anchor="middle">4</text><rect x="30" y="376" width="266" height="26" rx="7" fill="#FF4B2B" fill-opacity=".13" stroke="#FF4B2B" stroke-width="1.5"/><path d="M296 389.0H318" stroke="#FF4B2B" stroke-width="1.5"/><circle cx="332" cy="389.0" r="13" fill="#FF4B2B"/><text x="332" y="394.2" font-size="15" font-weight="800" text-anchor="middle">5</text><text x="163" y="50" font-size="19" font-weight="800" text-anchor="middle">まるたけ商店</text><text x="163" y="74" font-size="14" text-anchor="middle">登録番号 T0000000000000</text><path d="M40 93H286" stroke="#8D8D92" stroke-width="1.5" stroke-dasharray="4 4"/><text x="40" y="121" font-size="14" font-weight="500">2026年12月7日(月)</text><text x="286" y="121" font-size="14" font-weight="500" text-anchor="end">18:02</text><path d="M40 138H286" stroke="#8D8D92" stroke-width="1.5" stroke-dasharray="4 4"/><text x="40" y="166" font-size="14" font-weight="500">麦茶 600ml ※</text><text x="286" y="166" font-size="14" font-weight="500" text-anchor="end">108</text><text x="40" y="187" font-size="14" font-weight="500">会議用お菓子 ※</text><text x="286" y="187" font-size="14" font-weight="500" text-anchor="end">324</text><text x="40" y="208" font-size="14" font-weight="500">紙コップ 50個</text><text x="286" y="208" font-size="14" font-weight="500" text-anchor="end">220</text><text x="40" y="229" font-size="14" font-weight="500">レジ袋 大</text><text x="286" y="229" font-size="14" font-weight="500" text-anchor="end">5</text><path d="M40 250H286" stroke="#8D8D92" stroke-width="1.5" stroke-dasharray="4 4"/><text x="40" y="275" font-size="18" font-weight="800">合計</text><text x="286" y="275" font-size="18" font-weight="800" text-anchor="end">657円</text><text x="40" y="304" font-size="14" font-weight="500">8%対象</text><text x="286" y="304" font-size="14" font-weight="500" text-anchor="end">432円</text><text x="40" y="334" font-size="14" font-weight="500">(内消費税等</text><text x="286" y="334" font-size="14" font-weight="500" text-anchor="end">32円)</text><text x="40" y="364" font-size="14" font-weight="500">10%対象</text><text x="286" y="364" font-size="14" font-weight="500" text-anchor="end">225円</text><text x="40" y="394" font-size="14" font-weight="500">(内消費税等</text><text x="286" y="394" font-size="14" font-weight="500" text-anchor="end">20円)</text><path d="M40 416H286" stroke="#8D8D92" stroke-width="1.5" stroke-dasharray="4 4"/><text x="163" y="438" font-size="13" text-anchor="middle">※は軽減税率の対象です</text></svg><figcaption>自作の見本です。店も登録番号も実在しません。</figcaption></figure><div class="tbl"><table><tr><th></th><th>要る項目</th><th>見る所</th></tr>
+<tr><td><span class="no">1</span></td><td>店の名前と登録番号</td><td>名前は屋号でも、店が分かればよい</td></tr>
+<tr><td><span class="no">2</span></td><td>日付</td><td>買った日</td></tr>
+<tr><td><span class="no">3</span></td><td>買った物</td><td>軽減税率の物に、※などの印がある</td></tr>
+<tr><td><span class="no">4</span></td><td>税率ごとの合計</td><td>8%と10%が分かれている</td></tr>
+<tr><td><span class="no">5</span></td><td>消費税額か税率</td><td>どちらか片方が書いてあればよい</td></tr></table></div>
+<p>宛名は、この5つに入っていません。小売店や飲食店なら、手書きの領収書でも、5つがそろえばインボイスになります。</p>
+<p class="ref">出典: <a class=nw href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm">国税庁 No.6625</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/58.pdf">国税庁 インボイス制度 Q&A 問58</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/58-2.pdf">問58-2</a></p>
+<h2>宛名がなくてもよい店</h2>
+<p>宛名を省けるのは、だれでも客になる商売の店です。</p>
+<div class="tbl"><table><tr><th>宛名</th><th>店や取引</th></tr>
+<tr><td>なくてよい</td><td>小売店、飲食店、写真店、旅行会社、タクシー、だれでも使える駐車場、ホテル・旅館、航空会社、レンタカーなど</td></tr>
+<tr><td>要る</td><td>デザインや工事の請負など、相手を決めて行うふつうの取引。電気・ガス・水道・電話の料金も、ふつうはこちら。宛名のほかに、税率と消費税額の両方も要る</td></tr></table></div>
+<p>宛名が「上様」の領収書も、上の段の店なら使えます。気をつけるのは、<strong>自分ではない人の名前</strong>が書いてある時です。そのままでは、消費税の控除に使えません。</p>
+<p>所得税の経費として帳簿に書くのは、日付・支払先・内容・金額の4つです。ここにも宛名は入っていません。</p>
+<p class="ref">出典: <a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/24.pdf">国税庁 インボイス制度 Q&A 問24</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/24-2.pdf">問24-2</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/94-2.pdf">問94-2</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/kojin_jigyo/index.htm">国税庁 記帳・帳簿等の保存について</a></p>
+<h2>登録番号を確かめる</h2>
+<ol class="steps">
+<li><h3>T と13桁の数字を探す</h3><p>会社なら法人番号と同じ13桁、個人の店なら別に付けられた13桁です。マイナンバーではありません。</p></li>
+<li><h3>国税庁の公表サイトに入れる</h3><p><a href="https://www.invoice-kohyo.nta.go.jp/">公表サイト</a>に、T を除いた13桁を入れます。一度に10件まで調べられます。店の名前では探せません。</p></li>
+<li><h3>名前と取り消しの日を見る</h3><p>登録した日と、取り消された日が出ます。買った日に有効だった番号かを見てください。</p></li></ol>
+<p>個人の店は、レシートの屋号ではなく、店主の氏名だけが出ることがあります。番号が有効なら、それで差し支えありません。</p>
+<p>番号が見つからない時や、レシートに誤りがある時は、店に聞きます。受け取った人だけの判断で書き直すことは、原則できません。直した物を店に出してもらうか、直した所を店に確かめてもらいます。</p>
+<p class="ref">出典: <a class=nw href="https://www.invoice-kohyo.nta.go.jp/about-toroku/index.html">国税庁 登録番号とは</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/19.pdf">国税庁 インボイス制度 Q&A 問19</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/21-2.pdf">問21-2</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/92.pdf">問92</a></p>
+<h2>登録番号が無いレシートの扱い</h2>
+<p>登録していない店のレシートでも、決まった割合までは消費税を差し引けます。割合は、商品を受け取った日、サービスが終わった日で決まります。</p>
+<div class="tbl"><table><tr><th>受け取った日</th><th class="num">差し引ける割合</th></tr>
+<tr><td>2026年9月30日まで</td><td class="num">80%</td></tr>
+<tr class="now"><td><span class="nw">2026年10月1日から</span><wbr><span class="nw">2028年9月30日</span></td><td class="num">70%</td></tr>
+<tr><td><span class="nw">2028年10月1日から</span><wbr><span class="nw">2030年9月30日</span></td><td class="num">50%</td></tr>
+<tr><td><span class="nw">2030年10月1日から</span><wbr><span class="nw">2031年9月30日</span></td><td class="num">30%</td></tr>
+<tr><td>2031年10月1日から</td><td class="num">なし</td></tr></table></div>
+<p>たとえば、登録していない店で2026年12月に税込11,000円の物を買うと、含まれる消費税は1,000円、差し引けるのは700円です。</p>
+<p>使うには、店の名前・日付・買った物・税率ごとの合計が分かるレシートを残し、帳簿に「70%控除対象」のような印を付けます。登録している店が番号を書き忘れたレシートも、同じように扱えます。登録していないデザイナーや工事の人などに頼んだ分は、領収書に自分の宛名も要ります。</p>
+<div class="note"><b>1万円未満なら番号を見なくてよい人がいます</b><p>2年前の課税売上が1億円以下などの条件に合う人は、2029年9月30日まで、税込1万円未満の買い物を帳簿の記録だけで全額差し引けます。番号の無い店でも同じです。1万円は、1回の買い物の合計で数えます。</p></div>
+<p>電車・バスと自動販売機も、3万円未満なら帳簿の記録だけで足ります。帳簿には「3万円未満の鉄道料金」「自販機」のように書き足します。</p>
+<p><strong>どちらも、消費税を差し引く時の話です。</strong>受け取ったレシートは、所得税のために<a href="../hokan/">5年か7年</a>残してください。</p>
+<p class="ref">出典: <a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113.pdf">国税庁 インボイス制度 Q&A 問113</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-2.pdf">問113-2</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-3.pdf">問113-3</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm">国税庁 令和8年度税制改正特集</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/110.pdf">国税庁 インボイス制度 Q&A 問110</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/111.pdf">問111</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/112.pdf">問112</a></p>
+<h2>8%と10%の税額の見方</h2>
+<p>税込の金額から、含まれる消費税を計算できます。</p>
+<div class="tbl"><table><tr><th>税率</th><th>計算</th><th class="num">見本では</th></tr>
+<tr><td>8%</td><td>税込 × 8 ÷ 108</td><td class="num">432円 → 32円</td></tr>
+<tr><td>10%</td><td>税込 × 10 ÷ 110</td><td class="num">225円 → 20円</td></tr></table></div>
+<p>10%の方は20.45円になり、見本の店は1円未満を切り捨てています。切り捨て・切り上げ・四捨五入のどれにするかは店が決めるので、1円の違いは誤りとは限りません。</p>
+<p class="ref">出典: <a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">国税庁 インボイス制度 Q&A 問57</a></p>
+<h2>2027年4月から食べ物は1%</h2>
+<p>2026年12月14日に、飲食料品の消費税を下げる法律ができました。2027年4月1日から2029年3月31日まで、いま8%の食べ物と飲み物が1%になります。</p>
+<ul><li>レシートの「8%対象」は「1%対象」に変わります。※の印はそのままです</li><li>外食とお酒は10%、定期購読の新聞は8%のままです</li><li>3月までに申し込んだ通販や、代金を先に払った定期便には、4月以後も8%のままの物があります</li><li>少額の買い物では、消費税が「0円」と書かれることがあります</li></ul>
+<p class="ref">出典: <a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm">国税庁 消費税率引下げ特設サイト</a>、<a class=nw href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf">国税庁 消費税率引下げ Q&A</a></p>
+<div class="note"><b>レシゼロが読むのは番号と税率ごとの金額です</b><p>レシートを撮ると、登録番号と、8%・10%の金額を分けて読み、計算が合わない物に印を付けます。いまの版が分けて読むのは、8%と10%です。1%の読み取りは、2027年4月に合わせて準備しています。番号が有効かどうかは、公表サイトで確かめてください。</p></div>
+<section class="act"><h2>登録番号と税率を表にして残す</h2><p>レシゼロは、iPhone と Mac でレシートを読み取り、日付・店名・合計・税の内訳を表にするアプリです。毎月20枚まで無料、2,980円の買い切りで枚数の制限がなくなります。</p><a class="cta" href="https://apps.apple.com/jp/app/id6846058329">App Store で無料で入手</a></section><h2>出典</h2><p>税の決まりは、国税庁の次のページと資料で確かめました(確かめた日: 2026年12月23日)。自分の場合に当てはまるかは、税務署か税理士に確かめてください。</p><ul class="src"><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm">No.6625 適格請求書等の記載事項</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/24.pdf">インボイス制度 Q&A 問24 適格簡易請求書の交付ができる事業</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/24-2.pdf">インボイス制度 Q&A 問24-2 適格簡易請求書を交付することができる事業の具体例</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/58.pdf">インボイス制度 Q&A 問58 適格簡易請求書の記載事項</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/58-2.pdf">インボイス制度 Q&A 問58-2 手書きの領収書による適格簡易請求書の交付</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/94-2.pdf">インボイス制度 Q&A 問94-2 従業員が立替払をした際に受領した適格簡易請求書</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/19.pdf">インボイス制度 Q&A 問19 公表サイトで公表される事項</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/21-2.pdf">インボイス制度 Q&A 問21-2 公表サイトの検索結果とレシート表記が異なる場合</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/92.pdf">インボイス制度 Q&A 問92 交付を受けた適格請求書に誤りがあった場合</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">インボイス制度 Q&A 問57 消費税額等の端数処理</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113.pdf">インボイス制度 Q&A 問113 免税事業者等からの仕入れに係る経過措置(令和8年4月改訂)</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-2.pdf">インボイス制度 Q&A 問113-2 登録番号の書かれていない請求書等を受け取った場合</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-3.pdf">インボイス制度 Q&A 問113-3 令和8年10月1日前後の取引</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm">令和8年度税制改正特集(7・5・3割控除)</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/110.pdf">インボイス制度 Q&A 問110 帳簿のみの保存で仕入税額控除が認められる場合の帳簿への記載事項</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/111.pdf">インボイス制度 Q&A 問111 一定規模以下の事業者に対する事務負担の軽減措置</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/112.pdf">インボイス制度 Q&A 問112 少額特例の「税込1万円未満の課税仕入れ」の判定単位</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6496.htm">No.6496 仕入税額控除をするための帳簿及び請求書等の保存(令和8年4月1日現在)</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm">No.6505 簡易課税制度(令和8年4月1日現在)</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/114.pdf">インボイス制度 Q&A 問114 2割特例</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/114-2.pdf">インボイス制度 Q&A 問114-2 3割特例</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm">消費税率引下げ特設サイト</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf">消費税率引下げ Q&A(令和8年12月改訂) 問1-6 経過措置、問2-1・問2-4 レシートの書き方</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/kojin_jigyo/index.htm">個人で事業を行っている方の記帳・帳簿等の保存について</a></li><li><a href="https://www.invoice-kohyo.nta.go.jp/">適格請求書発行事業者公表サイト</a></li><li><a href="https://www.invoice-kohyo.nta.go.jp/about-toroku/index.html">公表サイト「登録番号とは」</a></li></ul><h2>あわせて読む</h2><ul class="more"><li><a href="../hokan/">領収書とレシートの保管は何年か 捨ててよい日の早見表</a></li><li><a href="../kakutei-shinkoku/">確定申告のレシートは、出すのか取っておくのか</a></li><li><a href="../receipt-scan/">レシートをスキャンする4つの方法と撮り方のこつ</a></li><li><a href="../yomitori-app/">レシート管理アプリを選ぶ時に見る6つの点</a></li><li><a href="../ryoshusho-seiri/">たまった領収書を4つの手順で整理する</a></li><li><a href="../">レシゼロの紹介</a></li></ul>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a class="brand" href="../"><svg class="ic" aria-hidden="true"><use href="#icon"/></svg>レシゼロ</a><p style="margin-top:8px">レシートを読み取って、経費の表にするアプリ</p></div>
+   <div><h3>サポート</h3><nav><a href="https://sites.google.com/view/reshizero-noct">サポート</a><a href="https://sites.google.com/view/reshizero-noct/privacy">プライバシーポリシー</a><a href="https://sites.google.com/view/reshizero-noct/tokushoho">特定商取引法に基づく表示</a></nav></div>
+   <div><h3>同じ作者のアプリ</h3><nav><a href="https://apps.apple.com/jp/app/id6843862780">コトドメ(Mac の文字起こし)</a></nav></div>
+  </div>
+  <p class="copy">2026 noct</p>
+ </div>
+</footer>
+</body>
+</html>
